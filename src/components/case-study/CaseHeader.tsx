@@ -23,6 +23,11 @@ export function CaseHeader({ project, dict }: Props) {
     <header className="gutter-x pt-40 pb-12">
       <LineReveal lines={[project.title]} className="text-display font-semibold" />
       <p className="mt-8 max-w-2xl text-xl text-paper/90">{project.summary}</p>
+      {project.concept ? (
+        <p role="note" className="mt-6 inline-block border border-line px-3 py-2 label text-muted">
+          {c.concept}
+        </p>
+      ) : null}
       <dl className="mt-12 grid grid-cols-2 gap-6 md:grid-cols-4">
         <Meta term={c.client}>{project.client}</Meta>
         <Meta term={c.year}>{project.year}</Meta>

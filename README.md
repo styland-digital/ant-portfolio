@@ -1,4 +1,4 @@
-# Ant Portfolio — Styland Digital
+# Styland Portfolio — Styland Digital
 
 Site vitrine de **Styland Digital**, studio de création digitale : branding, packaging et illustration, et applications full stack.
 Bilingue FR/EN · Next.js 16 · React 19 · TypeScript strict · Tailwind CSS 4 · MDX · Vercel.

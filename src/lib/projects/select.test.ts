@@ -23,6 +23,7 @@ const make = (slug: string, over: Partial<ProjectSummary> = {}): ProjectSummary 
   featured: false,
   order: 0,
   placeholder: false,
+  concept: false,
   ...over,
 })
 

@@ -64,9 +64,27 @@ test('home presents the three practices as one chain', async ({ page }) => {
   await expect(practices.nth(2)).toContainText('Communication')
 })
 
-test('work filters only list categories that hold projects', async ({ page }) => {
+// "No empty filter" is covered by the availableFilters unit test.
+test('the communication filter lists the campaign case studies', async ({ page }) => {
   await page.goto('/en/work')
-  await expect(page.getByRole('button', { name: 'Communication' })).toHaveCount(0)
+  await page.getByRole('button', { name: 'Communication' }).click()
+  const rows = page.locator('main ul > li')
+  await expect(rows.first()).toBeVisible()
+  await expect(page.getByRole('link', { name: /Speed Delivery/ })).toBeVisible()
+  await expect(page.getByRole('link', { name: /FinTrack/ })).toHaveCount(0)
+})
+
+test('a case study shows its client contact and the concept notice where relevant', async ({
+  page,
+}) => {
+  await page.goto('/fr/work/tchinda-ai')
+  await expect(page.getByRole('heading', { name: 'Contacter ce client' })).toBeVisible()
+  await expect(page.getByRole('link', { name: '+237 680 709 505' })).toHaveAttribute(
+    'href',
+    'https://wa.me/237680709505',
+  )
+  await page.goto('/en/work/blue')
+  await expect(page.getByRole('note')).toContainText('Unsolicited proposal')
 })
 
 test('work filters narrow the list', async ({ page }) => {
