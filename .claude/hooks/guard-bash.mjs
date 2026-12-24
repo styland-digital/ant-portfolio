@@ -47,7 +47,11 @@ const RULES = [
     /\b(cat|type|less|more|head|tail|bat|Get-Content)\s+(-\S+\s+)*["']?[^\s|;&<>"']*\.env(?!\.example)(\.\w+)?["']?(?=\s|$|;|&|\|)/,
     'Reading .env files is forbidden: they hold secrets.',
   ],
-  [/\b(npm|yarn)\s+(i|install|add)\b/, 'This repo uses pnpm. Use `pnpm add` / `pnpm install`.'],
+  [
+    // Global installs (e.g. installing pnpm itself in the CI image) are fine.
+    /\b(npm|yarn)\s+(i|install|add)\b(?![^|;&\n]*\s(-g|--global)\b)/,
+    'This repo uses pnpm. Use `pnpm add` / `pnpm install`.',
+  ],
   [/\brm\s+-rf?\s+(\/|~|\.\s*$|\*)/, 'Refusing a broad recursive delete.'],
   [/curl[^|]*\|\s*(ba)?sh|iwr[^|]*\|\s*iex/, 'Piping remote scripts into a shell is forbidden.'],
 ]

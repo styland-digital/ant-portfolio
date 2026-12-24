@@ -5,3 +5,8 @@ allowBuilds:
   sharp: true
   '@tailwindcss/oxide': true
   unrs-resolver: true
+
+# Security floors for transitive dependencies flagged by `pnpm audit` (2026-12-24).
+overrides:
+  browserslist: '>=4.28.7'
+  baseline-browser-mapping: '>=2.11.0'

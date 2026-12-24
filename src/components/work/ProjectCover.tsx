@@ -16,7 +16,7 @@ export function ProjectCover({ project, className, sizes = '100vw', priority = f
           alt={project.cover.alt}
           fill
           sizes={sizes}
-          priority={priority}
+          preload={priority}
           className="object-cover"
         />
       </div>

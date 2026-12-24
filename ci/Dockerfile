@@ -4,13 +4,10 @@ FROM mcr.microsoft.com/playwright:v1.66.1-noble
 
 ENV CI=1 \
     NEXT_TELEMETRY_DISABLED=1 \
-    NEXT_PUBLIC_SITE_URL=https://example.com \
-    COREPACK_ENABLE_DOWNLOAD_PROMPT=0 \
-    PNPM_HOME=/pnpm \
-    PATH=/pnpm:$PATH
+    NEXT_PUBLIC_SITE_URL=https://example.com
 
-# Exact pnpm version from package.json#packageManager, baked into the image.
-RUN corepack enable && corepack prepare pnpm@11.15.1 --activate && pnpm --version
+# Exact pnpm version from package.json#packageManager (recent Node images ship no corepack).
+RUN npm install -g pnpm@11.15.1 && pnpm --version
 
 WORKDIR /work
 COPY run-ci.sh /usr/local/bin/run-ci
