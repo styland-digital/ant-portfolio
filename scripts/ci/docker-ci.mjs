@@ -34,7 +34,8 @@ const snapshot = join(tmpdir(), 'ant-portfolio-ci', sha.slice(0, 12))
 function status(state, description) {
   if (!report) return
   const slug = git('remote', 'get-url', 'origin').replace(/^.*github\.com[/:]|\.git$/g, '')
-  run(
+  // No shell: it would split the description on spaces. A failed report must not pass silently.
+  const result = spawnSync(
     'gh',
     [
       'api',
@@ -48,8 +49,13 @@ function status(state, description) {
       '-f',
       `description=${description.slice(0, 140)}`,
     ],
-    { stdio: 'ignore', shell: true },
+    { encoding: 'utf8' },
   )
+  if (result.status !== 0) {
+    console.error(`✖ Could not publish the ${CONTEXT} status: ${result.stderr || result.error}`)
+    process.exit(1)
+  }
+  console.log(`↗ ${CONTEXT}: ${state} on ${sha.slice(0, 12)}`)
 }
 
 function fail(reason) {
