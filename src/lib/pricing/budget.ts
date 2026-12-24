@@ -5,7 +5,7 @@ import type { Budget } from '@/lib/contact/schema'
  * The CFA franc (XAF, Central Africa) is pegged to the euro: 1 € = 655.957 FCFA, fixed since
  * 1999. Euro equivalents are therefore exact and never go stale, unlike a floating rate.
  */
-export const XAF_PER_EUR = 655.957
+const XAF_PER_EUR = 655.957
 
 type Tier = { readonly min?: number; readonly max?: number }
 
@@ -17,10 +17,8 @@ export const BUDGET_TIERS = {
   xl: { min: 10_000_000 },
 } as const satisfies Record<string, Tier>
 
-export type PricedBudget = keyof typeof BUDGET_TIERS
-
 /** Localised templates; `{amount}` is replaced by the formatted amount. */
-export type BudgetTemplates = { readonly under: string; readonly over: string }
+type BudgetTemplates = { readonly under: string; readonly over: string }
 
 /** Euro equivalent, rounded to the nearest ten for readability. */
 export function xafToEur(xaf: number): number {
