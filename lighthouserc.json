@@ -1,12 +1,12 @@
 {
   "ci": {
     "collect": {
-      "startServerCommand": "pnpm start",
+      "startServerCommand": "pnpm start --port 3300",
       "startServerReadyPattern": "Ready",
       "url": [
-        "http://localhost:3000/fr",
-        "http://localhost:3000/fr/work",
-        "http://localhost:3000/en/contact"
+        "http://localhost:3300/fr",
+        "http://localhost:3300/fr/work",
+        "http://localhost:3300/en/contact"
       ],
       "numberOfRuns": 2,
       "settings": { "preset": "desktop", "chromeFlags": "--no-sandbox" }
