@@ -27,7 +27,7 @@
     "verify": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm check:file-size && pnpm check:i18n && pnpm test && pnpm knip",
     "verify:full": "pnpm verify && pnpm build && pnpm test:e2e",
     "design:research": "node scripts/design-research/capture.mjs",
-    "prepare": "lefthook install",
+    "prepare": "node scripts/quality/install-hooks.mjs",
     "ci:docker": "node scripts/ci/docker-ci.mjs",
     "ci:docker:report": "node scripts/ci/docker-ci.mjs --report"
   },
