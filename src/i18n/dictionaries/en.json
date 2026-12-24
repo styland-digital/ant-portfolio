@@ -123,7 +123,8 @@
     "contactTitle": "Contact this client",
     "phone": "Phone",
     "whatsapp": "WhatsApp",
-    "address": "Address"
+    "address": "Address",
+    "social": "Social media"
   },
   "disciplines": {
     "branding": "Branding",

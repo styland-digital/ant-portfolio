@@ -8,8 +8,9 @@ const phone = z.string().regex(/^\+?[0-9 ]{8,20}$/, 'Expected a phone number')
 /** The client's own public contact details, shown only with their agreement. */
 const contact = z
   .object({
-    phone: phone.optional(),
+    phones: z.array(phone).min(1).optional(),
     whatsapp: phone.optional(),
+    social: z.string().min(1).max(120).optional(),
     address: z.string().min(1).max(120).optional(),
   })
   .strict()

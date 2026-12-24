@@ -29,17 +29,25 @@ export function ClientContact({ contact, dict }: Props) {
             </dd>
           </div>
         ) : null}
-        {contact.phone ? (
+        {contact.phones ? (
           <div>
             <dt className="label text-muted">{dict.phone}</dt>
-            <dd className="mt-2 text-lg">
-              <a
-                href={`tel:${digits(contact.phone)}`}
-                className="underline decoration-line underline-offset-4 hover:text-accent"
-              >
-                {contact.phone}
-              </a>
-            </dd>
+            {contact.phones.map((phone) => (
+              <dd key={phone} className="mt-2 text-lg">
+                <a
+                  href={`tel:${digits(phone)}`}
+                  className="underline decoration-line underline-offset-4 hover:text-accent"
+                >
+                  {phone}
+                </a>
+              </dd>
+            ))}
+          </div>
+        ) : null}
+        {contact.social ? (
+          <div>
+            <dt className="label text-muted">{dict.social}</dt>
+            <dd className="mt-2 text-lg">{contact.social}</dd>
           </div>
         ) : null}
         {contact.address ? (
