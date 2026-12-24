@@ -4,8 +4,9 @@ import { headers } from 'next/headers'
 
 import { isLocale } from '@/i18n/config'
 import { sendContactEmail } from '@/lib/contact/email'
+import type { ContactState } from '@/lib/contact/fields'
 import { createRateLimiter } from '@/lib/contact/rate-limit'
-import { contactSchema, type ContactState, fieldErrors, MIN_FILL_MS } from '@/lib/contact/schema'
+import { contactSchema, fieldErrors, MIN_FILL_MS } from '@/lib/contact/schema'
 
 const allow = createRateLimiter(3, 10 * 60 * 1000)
 

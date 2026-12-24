@@ -94,3 +94,23 @@ test('security headers are set', async ({ request }) => {
   expect(headers['x-content-type-options']).toBe('nosniff')
   expect(headers['x-powered-by']).toBeUndefined()
 })
+
+// Regression: zod in the client bundle probed `Function('')`, a CSP eval violation, and the
+// missing favicon logged a 404. Both cost Lighthouse best-practices points.
+test('pages raise no CSP violation and log no console error', async ({ page }) => {
+  const cdp = await page.context().newCDPSession(page)
+  const issues: string[] = []
+  cdp.on('Audits.issueAdded', ({ issue }) => {
+    if (issue.code === 'ContentSecurityPolicyIssue') issues.push(JSON.stringify(issue.details))
+  })
+  await cdp.send('Audits.enable')
+  const errors: string[] = []
+  page.on('console', (message) => {
+    if (message.type() === 'error') errors.push(message.text())
+  })
+  for (const path of ['/fr', '/fr/work', '/en/contact']) {
+    await page.goto(path, { waitUntil: 'networkidle' })
+  }
+  expect(issues).toEqual([])
+  expect(errors).toEqual([])
+})

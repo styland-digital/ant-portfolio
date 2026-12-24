@@ -1,5 +1,5 @@
 import { type Locale, localeTags } from '@/i18n/config'
-import type { Budget } from '@/lib/contact/schema'
+import type { Budget } from '@/lib/contact/fields'
 
 /**
  * The CFA franc (XAF, Central Africa) is pegged to the euro: 1 € = 655.957 FCFA, fixed since

@@ -11,7 +11,7 @@ import {
   type ContactField,
   initialContactState,
   projectTypes,
-} from '@/lib/contact/schema'
+} from '@/lib/contact/fields'
 
 import { Field, inputClass } from './Field'
 

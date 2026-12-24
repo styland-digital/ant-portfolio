@@ -1,16 +1,6 @@
 import { z } from 'zod'
 
-export const projectTypes = [
-  'branding',
-  'packaging',
-  'illustration',
-  'web',
-  'app',
-  'campaign',
-  'other',
-] as const
-export const budgets = ['small', 'medium', 'large', 'xl', 'unknown'] as const
-export type Budget = (typeof budgets)[number]
+import { budgets, type ContactField, projectTypes } from './fields'
 
 /** Minimum time (ms) a human needs to fill the form; faster submissions are bots. */
 export const MIN_FILL_MS = 3000
@@ -38,17 +28,6 @@ export const contactSchema = z.object({
 })
 
 export type ContactInput = z.infer<typeof contactSchema>
-
-/** Field errors map to dictionary keys under contact.errors.* */
-export type ContactField = 'name' | 'email' | 'message' | 'projectType' | 'budget'
-export type ContactErrorKey = ContactField | 'rateLimited' | 'unavailable' | 'generic'
-
-export type ContactState =
-  | { status: 'idle' }
-  | { status: 'success' }
-  | { status: 'error'; fields: ContactField[]; error?: ContactErrorKey }
-
-export const initialContactState: ContactState = { status: 'idle' }
 
 export function fieldErrors(error: z.ZodError): ContactField[] {
   const known: readonly string[] = ['name', 'email', 'message', 'projectType', 'budget']

@@ -1,24 +1,6 @@
 import { z } from 'zod'
 
-const disciplines = [
-  'branding',
-  'identity',
-  'packaging',
-  'illustration',
-  'art-direction',
-  'web-design',
-  'product-design',
-  'full-stack',
-  'saas',
-  'ai',
-  'mobile',
-  'campaign',
-  'social-media',
-  'content',
-] as const
-
-export const categories = ['design', 'development', 'communication'] as const
-export type Category = (typeof categories)[number]
+import { categories, disciplines } from './taxonomy'
 
 const hex = z.string().regex(/^#[0-9a-f]{6}$/i, 'Expected a #rrggbb colour')
 

@@ -1,4 +1,5 @@
-import { categories, type Category, type ProjectSummary } from './schema'
+import type { ProjectSummary } from './schema'
+import { categories, type Category } from './taxonomy'
 
 export type WorkFilter = Category | 'all'
 
