@@ -1,0 +1,33 @@
+export const meta = {
+  title: 'FinTrack',
+  client: 'Projet interne',
+  year: 2025,
+  category: 'development',
+  disciplines: ['saas', 'full-stack', 'product-design'],
+  services: ['Architecture multi-tenant', 'Design produit', 'Développement full stack'],
+  summary:
+    'Tableau de bord financier SaaS multi-agences pour suivre les transactions en temps réel.',
+  stack: ['Next.js', 'TypeScript', 'Node.js', 'PostgreSQL', 'Prisma', 'Recharts', 'WebSockets'],
+  accent: '#c8ff3d',
+  liveUrl: 'https://fintrack-cyan-nine.vercel.app',
+  featured: true,
+  order: 1,
+}
+
+## Le défi
+
+Les agences financières suivent les flux de plusieurs clients à la fois, souvent dans des tableurs dispersés. Il leur fallait un poste de pilotage unique : suivre les transactions, repérer les anomalies et produire des rapports, sans jamais mélanger les données d’une organisation avec celles d’une autre.
+
+## Notre approche
+
+Nous avons conçu une architecture **multi-tenant** où chaque agence est strictement isolée tout en partageant la même infrastructure. L’isolation repose sur deux niveaux : la sécurité au niveau des lignes (row-level security) dans PostgreSQL et un cloisonnement par organisation porté par le JWT côté API.
+
+## Architecture
+
+- Mises à jour des transactions en temps réel via WebSockets
+- Contrôle d’accès par rôles : propriétaire, administrateur, analyste, lecteur
+- Exports CSV et Excel pour l’audit et le reporting
+- Interface responsive en Tailwind CSS, graphiques Recharts
+- Front sur Vercel, API et base de données sur Railway
+
+<Placeholder label="Captures d’écran du tableau de bord [À FOURNIR]" ratio="16/9" />

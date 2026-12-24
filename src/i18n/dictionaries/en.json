@@ -1,0 +1,222 @@
+{
+  "meta": {
+    "siteName": "Styland Digital",
+    "title": "Styland Digital — Digital creative studio",
+    "description": "Digital creative studio. Brand identities, packaging, illustration and complex web applications, from concept to production code.",
+    "ogAlt": "Styland Digital — Digital creative studio"
+  },
+  "a11y": {
+    "skipToContent": "Skip to content",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "mainNav": "Main navigation",
+    "switchLanguage": "Passer en français",
+    "external": "(opens in a new tab)"
+  },
+  "nav": {
+    "home": "Home",
+    "work": "Work",
+    "studio": "Studio",
+    "contact": "Contact",
+    "cta": "Start a project"
+  },
+  "home": {
+    "eyebrow": "Digital creative studio",
+    "titleLines": ["Brands people", "remember,", "products", "that hold up."],
+    "intro": "We design identities, packaging and illustration that give brands character, then engineer the applications that bring them to life.",
+    "scrollHint": "Scroll",
+    "pillarsTitle": "Two crafts, one standard",
+    "pillars": [
+      {
+        "index": "01",
+        "title": "Graphic design",
+        "text": "A clear art direction, carried through every touchpoint.",
+        "services": [
+          "Identity & branding",
+          "Packaging",
+          "Illustration",
+          "Art direction",
+          "Editorial design"
+        ]
+      },
+      {
+        "index": "02",
+        "title": "Full-stack engineering",
+        "text": "Robust web applications, built to last and to scale.",
+        "services": [
+          "SaaS applications",
+          "Business platforms",
+          "Product design & UX",
+          "AI agents & automation",
+          "Custom websites"
+        ]
+      }
+    ],
+    "workTitle": "Selected work",
+    "workLink": "All projects",
+    "processTitle": "How we work",
+    "process": [
+      {
+        "title": "Understand",
+        "text": "Workshops, research and audits to map your market, users and constraints."
+      },
+      {
+        "title": "Design",
+        "text": "Creative routes, prototypes and technical architecture, validated with you at every step."
+      },
+      {
+        "title": "Build",
+        "text": "Design production and engineering in short, tested and documented iterations."
+      },
+      {
+        "title": "Support",
+        "text": "Launch, hand-over of source files, and follow-up after go-live."
+      }
+    ],
+    "ctaTitle": "Have a project in mind?",
+    "ctaText": "Let’s talk. We reply within two business days."
+  },
+  "work": {
+    "title": "Work",
+    "intro": "Identities, packaging, illustration and applications: a selection of our projects.",
+    "filterLabel": "Filter by discipline",
+    "filters": { "all": "All", "design": "Design", "development": "Development" },
+    "empty": "No project in this category yet.",
+    "placeholder": "Coming soon",
+    "view": "View project",
+    "count": "projects"
+  },
+  "caseStudy": {
+    "client": "Client",
+    "year": "Year",
+    "disciplines": "Disciplines",
+    "services": "Services",
+    "stack": "Technologies",
+    "live": "Visit site",
+    "repo": "Source code",
+    "next": "Next project",
+    "back": "Back to work",
+    "placeholderNotice": "Case study in progress: visuals and content coming soon."
+  },
+  "disciplines": {
+    "branding": "Branding",
+    "identity": "Visual identity",
+    "packaging": "Packaging",
+    "illustration": "Illustration",
+    "art-direction": "Art direction",
+    "web-design": "Web design",
+    "product-design": "Product design",
+    "full-stack": "Full stack",
+    "saas": "SaaS",
+    "ai": "AI",
+    "mobile": "Mobile"
+  },
+  "studio": {
+    "title": "The studio",
+    "intro": "Styland Digital brings designers and engineers together around one belief: a strong brand and a solid product are built side by side.",
+    "valuesTitle": "What drives us",
+    "values": [
+      {
+        "title": "Meaning over effect",
+        "text": "Every design or technical choice serves a measurable goal."
+      },
+      {
+        "title": "Detail as a standard",
+        "text": "Typography, performance, accessibility: nothing is left to chance."
+      },
+      {
+        "title": "Transparency",
+        "text": "Clear planning, documented deliverables, source files handed over."
+      }
+    ],
+    "capabilitiesTitle": "Capabilities",
+    "capabilities": [
+      {
+        "title": "Design",
+        "items": [
+          "Brand platforms",
+          "Logotypes & visual systems",
+          "Packaging & labels",
+          "Editorial illustration",
+          "Brand guidelines"
+        ]
+      },
+      {
+        "title": "Product",
+        "items": [
+          "User research",
+          "Wireframes & prototypes",
+          "Design systems",
+          "Interface motion design"
+        ]
+      },
+      {
+        "title": "Engineering",
+        "items": [
+          "Next.js, React, TypeScript",
+          "Node.js, Python, FastAPI",
+          "PostgreSQL, Redis",
+          "Multi-tenant architecture",
+          "AI agents, LLM, RAG",
+          "CI/CD, Docker, Vercel"
+        ]
+      }
+    ]
+  },
+  "contact": {
+    "title": "Tell us about your project",
+    "intro": "Describe your needs in a few lines, or book a 30-minute discovery call right away.",
+    "bookTitle": "Discovery call",
+    "bookText": "30 minutes on video to scope your project, no commitment.",
+    "bookCta": "Book a slot",
+    "formTitle": "Write to the studio",
+    "fields": {
+      "name": "Name",
+      "email": "Email",
+      "company": "Company (optional)",
+      "projectType": "Project type",
+      "budget": "Estimated budget",
+      "message": "Your project",
+      "honeypot": "Leave this field empty"
+    },
+    "projectTypes": {
+      "branding": "Branding & identity",
+      "packaging": "Packaging",
+      "illustration": "Illustration",
+      "web": "Website",
+      "app": "Application / SaaS",
+      "other": "Other"
+    },
+    "budgets": {
+      "small": "Under €2,000",
+      "medium": "€2,000 – €10,000",
+      "large": "€10,000 – €30,000",
+      "xl": "Over €30,000",
+      "unknown": "To be defined"
+    },
+    "submit": "Send",
+    "sending": "Sending…",
+    "success": "Thank you! Your message has arrived. We will get back to you within two business days.",
+    "errors": {
+      "name": "Enter your name (2 to 100 characters).",
+      "email": "Enter a valid email address.",
+      "message": "Describe your project in 20 to 5,000 characters.",
+      "projectType": "Choose a project type.",
+      "budget": "Choose a budget.",
+      "rateLimited": "Too many messages sent. Please try again in a few minutes.",
+      "unavailable": "Sending is temporarily unavailable. Book a call or try again later.",
+      "generic": "Something went wrong. Please try again in a moment."
+    }
+  },
+  "footer": {
+    "tagline": "Digital creative studio. Graphic design & software engineering.",
+    "rights": "All rights reserved.",
+    "basedIn": "Based in Douala, working with clients worldwide.",
+    "backToTop": "Back to top"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "This page does not exist or has moved.",
+    "back": "Back to home"
+  }
+}

@@ -1,0 +1,32 @@
+export const meta = {
+  title: 'FinTrack',
+  client: 'Internal project',
+  year: 2025,
+  category: 'development',
+  disciplines: ['saas', 'full-stack', 'product-design'],
+  services: ['Multi-tenant architecture', 'Product design', 'Full-stack engineering'],
+  summary: 'Multi-agency financial SaaS dashboard for real-time transaction monitoring.',
+  stack: ['Next.js', 'TypeScript', 'Node.js', 'PostgreSQL', 'Prisma', 'Recharts', 'WebSockets'],
+  accent: '#c8ff3d',
+  liveUrl: 'https://fintrack-cyan-nine.vercel.app',
+  featured: true,
+  order: 1,
+}
+
+## The challenge
+
+Financial agencies track money flows for many clients at once, often across scattered spreadsheets. They needed a single cockpit to monitor transactions, flag anomalies and produce reports, without ever mixing one organisation’s data with another’s.
+
+## Our approach
+
+We designed a **multi-tenant** architecture where each agency is strictly isolated while sharing the same infrastructure. Isolation works on two levels: row-level security in PostgreSQL, and organisation scoping carried by the JWT at the API layer.
+
+## Architecture
+
+- Real-time transaction updates over WebSockets
+- Role-based access control: owner, admin, analyst, viewer
+- CSV and Excel exports for audit and reporting
+- Responsive interface in Tailwind CSS, charts with Recharts
+- Frontend on Vercel, API and database on Railway
+
+<Placeholder label="Dashboard screenshots [TO PROVIDE]" ratio="16/9" />
