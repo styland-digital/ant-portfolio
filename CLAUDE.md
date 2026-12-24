@@ -1,4 +1,4 @@
-# Ant Portfolio — Styland Digital
+# Styland Portfolio — Styland Digital
 
 Site vitrine et outil de prospection de **Styland Digital**, studio de création digitale :
 design graphique (branding, packaging, illustration, identité) **et** développement

@@ -13,7 +13,7 @@ import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 
-const IMAGE = 'ant-portfolio-ci:latest'
+const IMAGE = 'styland-portfolio-ci:latest'
 const TRUFFLEHOG = 'trufflesecurity/trufflehog:3.101.0'
 const CONTEXT = 'ci/docker'
 const report = process.argv.includes('--report')
@@ -28,10 +28,10 @@ const sha = git('rev-parse', 'HEAD')
 const gitDir = resolve(git('rev-parse', '--git-common-dir'))
 const branch = git('rev-parse', '--abbrev-ref', 'HEAD')
 // Linux pnpm store, persisted in a Docker volume across runs (the Windows store is unusable here).
-const STORE_VOLUME = 'ant-portfolio-pnpm-store'
+const STORE_VOLUME = 'styland-portfolio-pnpm-store'
 // Registry metadata cache: pnpm checks every lockfile entry against its supply-chain policies.
-const CACHE_VOLUME = 'ant-portfolio-pnpm-cache'
-const snapshot = join(tmpdir(), 'ant-portfolio-ci', sha.slice(0, 12))
+const CACHE_VOLUME = 'styland-portfolio-pnpm-cache'
+const snapshot = join(tmpdir(), 'styland-portfolio-ci', sha.slice(0, 12))
 
 function status(state, description) {
   if (!report) return

@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 import { CaseHeader } from '@/components/case-study/CaseHeader'
+import { ClientContact } from '@/components/case-study/ClientContact'
 import { ProjectCover } from '@/components/work/ProjectCover'
 import { isLocale, locales } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionary'
@@ -73,6 +74,7 @@ export default async function CaseStudyPage({ params }: Props) {
           <Content />
         </div>
       </div>
+      {meta.contact ? <ClientContact contact={meta.contact} dict={dict.caseStudy} /> : null}
       <nav aria-label={dict.caseStudy.next} className="border-t border-line gutter-x py-16">
         <Link href={localePath(lang, routes.work)} className="label text-muted hover:text-paper">
           ← {dict.caseStudy.back}

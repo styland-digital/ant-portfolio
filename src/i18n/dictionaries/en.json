@@ -118,7 +118,13 @@
     "repo": "Source code",
     "next": "Next project",
     "back": "Back to work",
-    "placeholderNotice": "Case study in progress: visuals and content coming soon."
+    "placeholderNotice": "Case study in progress: visuals and content coming soon.",
+    "concept": "Unsolicited proposal, not commissioned by the brand.",
+    "contactTitle": "Contact this client",
+    "phone": "Phone",
+    "whatsapp": "WhatsApp",
+    "address": "Address",
+    "social": "Social media"
   },
   "disciplines": {
     "branding": "Branding",
