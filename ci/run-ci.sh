@@ -24,7 +24,8 @@ cd /work
 # The snapshot has no .git: some checks rely on `git ls-files`.
 git init -q && git add -A >/dev/null
 
-step "install"          pnpm install --frozen-lockfile --prefer-offline --store-dir /pnpm-store
+step "install"          pnpm install --frozen-lockfile --prefer-offline --store-dir /pnpm-store \
+                          --fetch-timeout 600000 --fetch-retries 5 --network-concurrency 8
 step "format"           pnpm format:check
 step "lint"             pnpm lint
 step "typecheck"        pnpm typecheck

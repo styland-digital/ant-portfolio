@@ -27,6 +27,8 @@ const sha = git('rev-parse', 'HEAD')
 const repo = resolve('.')
 // Linux pnpm store, persisted in a Docker volume across runs (the Windows store is unusable here).
 const STORE_VOLUME = 'ant-portfolio-pnpm-store'
+// Registry metadata cache: pnpm checks every lockfile entry against its supply-chain policies.
+const CACHE_VOLUME = 'ant-portfolio-pnpm-cache'
 const snapshot = join(tmpdir(), 'ant-portfolio-ci', sha.slice(0, 12))
 
 function status(state, description) {
@@ -89,6 +91,8 @@ const ok = docker(
   `${snapshot}:/src`,
   '-v',
   `${STORE_VOLUME}:/pnpm-store`,
+  '-v',
+  `${CACHE_VOLUME}:/root/.cache/pnpm`,
   IMAGE,
 )
 const summary = (() => {
