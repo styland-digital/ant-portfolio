@@ -39,7 +39,14 @@ step "build"            pnpm build
 step "e2e + axe"        pnpm test:e2e
 CHROME_PATH="$(ls -d /ms-playwright/chromium-*/chrome-linux*/chrome | head -1)"
 export CHROME_PATH
-step "lighthouse"       pnpm exec lhci autorun
+# Budgets are measured on what visitors get: a production build (indexable, no placeholders).
+lighthouse() {
+  VERCEL_ENV=production pnpm build >/dev/null && pnpm exec lhci autorun
+  local rc=$?
+  cp -r .lighthouseci /src/ 2>/dev/null || true # reports kept for diagnosis
+  return $rc
+}
+step "lighthouse (prod)" lighthouse
 
 echo
 echo "All gates passed."
