@@ -23,7 +23,7 @@ const RULES = [
     'Pushing to main is forbidden. Push a feature branch and open a PR.',
   ],
   [
-    /\bgit\s+(reset\s+--hard|clean\s+-[a-z]*f|checkout\s+--\s+\.|restore\s+\.)/,
+    /\bgit\s+(reset\s+--hard|clean\s+-[a-z]*f|checkout\s+--\s+\.(?=\s|$)|restore\s+\.(?=\s|$))/,
     'Destructive git command: ask the user first, explaining what will be lost.',
   ],
   [
