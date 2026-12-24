@@ -24,7 +24,9 @@ const run = (cmd, args, opts = {}) =>
 const docker = (...args) => run('docker', args)
 
 const sha = git('rev-parse', 'HEAD')
-const repo = resolve('.')
+// The real git directory: in a worktree, `.git` is only a pointer file TruffleHog cannot clone.
+const gitDir = resolve(git('rev-parse', '--git-common-dir'))
+const branch = git('rev-parse', '--abbrev-ref', 'HEAD')
 // Linux pnpm store, persisted in a Docker volume across runs (the Windows store is unusable here).
 const STORE_VOLUME = 'styland-portfolio-pnpm-store'
 // Registry metadata cache: pnpm checks every lockfile entry against its supply-chain policies.
@@ -126,13 +128,13 @@ if (
     'run',
     '--rm',
     '-v',
-    `${repo}:/repo:ro`,
+    `${gitDir}:/repo/.git:ro`,
     TRUFFLEHOG,
     'git',
     'file:///repo',
     ...(base ? ['--since-commit', base] : []),
     '--branch',
-    'HEAD',
+    branch,
     '--results=verified,unknown',
     '--fail',
     '--no-update',

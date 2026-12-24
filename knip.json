@@ -8,9 +8,9 @@
     "content/**/*.mdx"
   ],
   "project": ["src/**/*.{ts,tsx}", "scripts/**/*.mjs", "e2e/**/*.ts"],
-  "ignoreDependencies": [
-    "@tailwindcss/typography",
-    "@secretlint/secretlint-rule-preset-recommend",
-    "tailwindcss"
-  ]
+  "ignoreDependencies": ["@tailwindcss/typography", "tailwindcss"],
+  "ignoreExportsUsedInFile": {
+    "interface": true,
+    "type": true
+  }
 }
