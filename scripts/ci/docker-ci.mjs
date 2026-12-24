@@ -67,10 +67,15 @@ status('pending', 'Local Docker CI running')
 // 1. Clean snapshot of HEAD.
 rmSync(snapshot, { recursive: true, force: true })
 mkdirSync(snapshot, { recursive: true })
-const tarball = join(snapshot, '..', `${sha.slice(0, 12)}.tar`)
-git('archive', '--format=tar', '-o', tarball, 'HEAD')
-if (!run('tar', ['-xf', tarball, '-C', snapshot])) fail('snapshot extraction')
-rmSync(tarball, { force: true })
+// Piped through stdin and extracted from inside the folder: GNU tar on Windows would read a
+// "C:\…" argument as a remote host.
+const archive = execFileSync('git', ['archive', '--format=tar', 'HEAD'], { maxBuffer: 1024 ** 3 })
+const extract = spawnSync('tar', ['-xf', '-'], {
+  cwd: snapshot,
+  input: archive,
+  stdio: ['pipe', 'inherit', 'inherit'],
+})
+if (extract.status !== 0) fail('snapshot extraction')
 
 // 2. Image (cached after the first build).
 if (!docker('build', '-q', '-t', IMAGE, 'ci')) fail('docker build')
