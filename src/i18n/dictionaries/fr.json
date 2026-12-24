@@ -118,7 +118,12 @@
     "repo": "Code source",
     "next": "Projet suivant",
     "back": "Retour aux projets",
-    "placeholderNotice": "Étude de cas en préparation : visuels et contenus à venir."
+    "placeholderNotice": "Étude de cas en préparation : visuels et contenus à venir.",
+    "concept": "Proposition spontanée, non commandée par la marque.",
+    "contactTitle": "Contacter ce client",
+    "phone": "Téléphone",
+    "whatsapp": "WhatsApp",
+    "address": "Adresse"
   },
   "disciplines": {
     "branding": "Branding",
