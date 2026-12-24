@@ -5,6 +5,11 @@ updates:
     schedule: { interval: weekly, day: monday }
     open-pull-requests-limit: 5
     commit-message: { prefix: 'build(deps)' }
+    ignore:
+      # eslint-plugin-react and eslint-plugin-jsx-a11y (via eslint-config-next) support
+      # ESLint ≤ 9 only. Remove this once both declare ESLint 10 in their peer range.
+      - dependency-name: eslint
+        update-types: ['version-update:semver-major']
     groups:
       next-react:
         patterns: ['next', 'eslint-config-next', '@next/*', 'react', 'react-dom', '@types/react*']
