@@ -3,6 +3,7 @@
  * Guarantees FR and EN never drift apart:
  *  1. Every dictionary key exists in every locale, with a non-empty string value.
  *  2. Every case study exists in every locale (content/projects/<locale>/<slug>.mdx).
+ *  3. French copy uses a no-break space before : ; ! ? (never a plain, breakable space).
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -37,6 +38,12 @@ for (const key of allKeys) {
     if (v === undefined) errors.push(`[${l}] missing key: ${key}`)
     else if (typeof v === 'string' && v.trim() === '') errors.push(`[${l}] empty value: ${key}`)
   }
+}
+
+const BREAKABLE = /\S [;:!?](?=\s|$)/
+for (const [key, v] of dicts.fr) {
+  if (typeof v === 'string' && BREAKABLE.test(v))
+    errors.push(`[fr] use a no-break space before : ; ! ? in ${key}`)
 }
 
 if (existsSync(CONTENT_DIR)) {

@@ -12,9 +12,12 @@ const disciplines = [
   'saas',
   'ai',
   'mobile',
+  'campaign',
+  'social-media',
+  'content',
 ] as const
 
-export const categories = ['design', 'development'] as const
+export const categories = ['design', 'development', 'communication'] as const
 export type Category = (typeof categories)[number]
 
 const hex = z.string().regex(/^#[0-9a-f]{6}$/i, 'Expected a #rrggbb colour')

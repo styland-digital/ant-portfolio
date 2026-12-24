@@ -2,7 +2,7 @@
   "meta": {
     "siteName": "Styland Digital",
     "title": "Styland Digital — Studio de création digitale",
-    "description": "Studio de création digitale. Identités de marque, packaging, illustration et applications web complexes, du concept au code en production.",
+    "description": "Studio de création digitale. Identité de marque, packaging, illustration, applications web complexes et campagnes de communication : de l’idée à l’audience.",
     "ogAlt": "Styland Digital — Studio de création digitale"
   },
   "a11y": {
@@ -23,12 +23,15 @@
   "home": {
     "eyebrow": "Studio de création digitale",
     "titleLines": ["Des marques", "qu’on retient,", "des produits", "qui tiennent."],
-    "intro": "Nous concevons des identités, des packagings et des illustrations qui donnent du caractère aux marques, puis nous développons les applications qui les font vivre.",
+    "intro": "Nous donnons une identité à votre projet, nous construisons le site ou l’application qui le porte, puis nous le faisons connaître. Une seule équipe, de l’idée à l’audience.",
     "scrollHint": "Défiler",
-    "pillarsTitle": "Deux métiers, une seule exigence",
+    "pillarsLabel": "Services",
+    "pillarsTitle": "Trois pôles, une seule chaîne",
+    "pillarsIntro": "Vous nous confiez un projet : nous créons sa marque, nous construisons son produit, puis nous lançons les campagnes qui lui apportent son audience.",
     "pillars": [
       {
         "index": "01",
+        "step": "Créer la marque",
         "title": "Design graphique",
         "text": "Une direction artistique claire, déclinée sur chaque point de contact.",
         "services": [
@@ -41,6 +44,7 @@
       },
       {
         "index": "02",
+        "step": "Construire le produit",
         "title": "Développement full stack",
         "text": "Des applications web robustes, conçues pour durer et pour grandir.",
         "services": [
@@ -50,6 +54,19 @@
           "Agents IA & automatisation",
           "Sites sur mesure"
         ]
+      },
+      {
+        "index": "03",
+        "step": "Faire connaître",
+        "title": "Communication",
+        "text": "Des campagnes pensées pour trouver votre audience, en ligne comme hors ligne.",
+        "services": [
+          "Campagnes publicitaires",
+          "Campagnes digitales & social ads",
+          "Gestion des réseaux sociaux",
+          "Stratégie de contenu",
+          "Plan média & lancement"
+        ]
       }
     ],
     "workTitle": "Projets sélectionnés",
@@ -58,7 +75,7 @@
     "process": [
       {
         "title": "Comprendre",
-        "text": "Ateliers, recherche et audit : on cerne votre marché, vos utilisateurs et vos contraintes."
+        "text": "Ateliers, recherche et audit : on cerne votre marché, vos utilisateurs et vos contraintes."
       },
       {
         "title": "Concevoir",
@@ -73,14 +90,19 @@
         "text": "Mise en production, transmission des fichiers sources et suivi après le lancement."
       }
     ],
-    "ctaTitle": "Un projet en tête ?",
+    "ctaTitle": "Un projet en tête ?",
     "ctaText": "Parlons-en. Réponse sous 48 heures ouvrées."
   },
   "work": {
     "title": "Projets",
-    "intro": "Identités, packagings, illustrations et applications : une sélection de nos réalisations.",
+    "intro": "Identités, packagings, illustrations, applications et campagnes : une sélection de nos réalisations.",
     "filterLabel": "Filtrer par discipline",
-    "filters": { "all": "Tout", "design": "Design", "development": "Développement" },
+    "filters": {
+      "all": "Tout",
+      "design": "Design",
+      "development": "Développement",
+      "communication": "Communication"
+    },
     "empty": "Aucun projet dans cette catégorie pour l’instant.",
     "placeholder": "Bientôt",
     "view": "Voir le projet",
@@ -96,7 +118,7 @@
     "repo": "Code source",
     "next": "Projet suivant",
     "back": "Retour aux projets",
-    "placeholderNotice": "Étude de cas en préparation : visuels et contenus à venir."
+    "placeholderNotice": "Étude de cas en préparation : visuels et contenus à venir."
   },
   "disciplines": {
     "branding": "Branding",
@@ -109,11 +131,14 @@
     "full-stack": "Full stack",
     "saas": "SaaS",
     "ai": "IA",
-    "mobile": "Mobile"
+    "mobile": "Mobile",
+    "campaign": "Campagne",
+    "social-media": "Réseaux sociaux",
+    "content": "Contenu"
   },
   "studio": {
     "title": "Le studio",
-    "intro": "Styland Digital réunit designers et ingénieurs autour d’une conviction : une marque forte et un produit solide se construisent ensemble.",
+    "intro": "Styland Digital réunit designers, ingénieurs et communicants autour d’une conviction : une marque forte, un produit solide et une communication juste se construisent ensemble.",
     "valuesTitle": "Ce qui nous guide",
     "values": [
       {
@@ -122,7 +147,7 @@
       },
       {
         "title": "Le détail comme standard",
-        "text": "Typographie, performance, accessibilité : rien n’est laissé au hasard."
+        "text": "Typographie, performance, accessibilité : rien n’est laissé au hasard."
       },
       {
         "title": "La transparence",
@@ -160,6 +185,16 @@
           "Agents IA, LLM, RAG",
           "CI/CD, Docker, Vercel"
         ]
+      },
+      {
+        "title": "Communication",
+        "items": [
+          "Stratégie de communication",
+          "Campagnes publicitaires",
+          "Social media & community management",
+          "Création de contenus",
+          "Publicité en ligne & achat média"
+        ]
       }
     ]
   },
@@ -185,18 +220,17 @@
       "illustration": "Illustration",
       "web": "Site web",
       "app": "Application / SaaS",
+      "campaign": "Campagne & communication",
       "other": "Autre"
     },
     "budgets": {
-      "small": "Moins de 2 000 €",
-      "medium": "2 000 – 10 000 €",
-      "large": "10 000 – 30 000 €",
-      "xl": "Plus de 30 000 €",
+      "under": "Moins de {amount}",
+      "over": "Plus de {amount}",
       "unknown": "À définir"
     },
     "submit": "Envoyer",
     "sending": "Envoi…",
-    "success": "Merci ! Votre message est bien arrivé. Nous revenons vers vous sous 48 heures ouvrées.",
+    "success": "Merci ! Votre message est bien arrivé. Nous revenons vers vous sous 48 heures ouvrées.",
     "errors": {
       "name": "Indiquez votre nom (2 à 100 caractères).",
       "email": "Indiquez une adresse email valide.",
@@ -209,7 +243,7 @@
     }
   },
   "footer": {
-    "tagline": "Studio de création digitale. Design graphique & ingénierie logicielle.",
+    "tagline": "Studio de création digitale. Design, ingénierie logicielle & communication.",
     "rights": "Tous droits réservés.",
     "basedIn": "Basé à Douala, au service de clients partout dans le monde.",
     "backToTop": "Haut de page"

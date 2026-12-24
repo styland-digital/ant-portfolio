@@ -55,7 +55,7 @@ export default async function StudioPage({ params }: PageProps<'/[lang]/studio'>
         <h2 id="capabilities-title" className="sr-only">
           {s.capabilitiesTitle}
         </h2>
-        <div className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-3">
+        <div className="mt-10 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {s.capabilities.map((c) => (
             <div key={c.title} className="border-t border-line pt-6">
               <h3 className="label text-accent">[{c.title}]</h3>

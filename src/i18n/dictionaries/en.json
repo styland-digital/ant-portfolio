@@ -2,7 +2,7 @@
   "meta": {
     "siteName": "Styland Digital",
     "title": "Styland Digital — Digital creative studio",
-    "description": "Digital creative studio. Brand identities, packaging, illustration and complex web applications, from concept to production code.",
+    "description": "Digital creative studio. Brand identity, packaging, illustration, complex web applications and communication campaigns: from idea to audience.",
     "ogAlt": "Styland Digital — Digital creative studio"
   },
   "a11y": {
@@ -23,12 +23,15 @@
   "home": {
     "eyebrow": "Digital creative studio",
     "titleLines": ["Brands people", "remember,", "products", "that hold up."],
-    "intro": "We design identities, packaging and illustration that give brands character, then engineer the applications that bring them to life.",
+    "intro": "We give your project an identity, build the website or application that carries it, then make it known. One team, from idea to audience.",
     "scrollHint": "Scroll",
-    "pillarsTitle": "Two crafts, one standard",
+    "pillarsLabel": "Services",
+    "pillarsTitle": "Three practices, one chain",
+    "pillarsIntro": "You bring us a project: we create its brand, build its product, then run the campaigns that bring it an audience.",
     "pillars": [
       {
         "index": "01",
+        "step": "Shape the brand",
         "title": "Graphic design",
         "text": "A clear art direction, carried through every touchpoint.",
         "services": [
@@ -41,6 +44,7 @@
       },
       {
         "index": "02",
+        "step": "Build the product",
         "title": "Full-stack engineering",
         "text": "Robust web applications, built to last and to scale.",
         "services": [
@@ -49,6 +53,19 @@
           "Product design & UX",
           "AI agents & automation",
           "Custom websites"
+        ]
+      },
+      {
+        "index": "03",
+        "step": "Grow the audience",
+        "title": "Communication",
+        "text": "Campaigns designed to find your audience, online and offline.",
+        "services": [
+          "Advertising campaigns",
+          "Digital campaigns & social ads",
+          "Social media management",
+          "Content strategy",
+          "Media planning & launches"
         ]
       }
     ],
@@ -78,9 +95,14 @@
   },
   "work": {
     "title": "Work",
-    "intro": "Identities, packaging, illustration and applications: a selection of our projects.",
+    "intro": "Identities, packaging, illustration, applications and campaigns: a selection of our projects.",
     "filterLabel": "Filter by discipline",
-    "filters": { "all": "All", "design": "Design", "development": "Development" },
+    "filters": {
+      "all": "All",
+      "design": "Design",
+      "development": "Development",
+      "communication": "Communication"
+    },
     "empty": "No project in this category yet.",
     "placeholder": "Coming soon",
     "view": "View project",
@@ -109,11 +131,14 @@
     "full-stack": "Full stack",
     "saas": "SaaS",
     "ai": "AI",
-    "mobile": "Mobile"
+    "mobile": "Mobile",
+    "campaign": "Campaign",
+    "social-media": "Social media",
+    "content": "Content"
   },
   "studio": {
     "title": "The studio",
-    "intro": "Styland Digital brings designers and engineers together around one belief: a strong brand and a solid product are built side by side.",
+    "intro": "Styland Digital brings designers, engineers and communicators together around one belief: a strong brand, a solid product and the right message are built side by side.",
     "valuesTitle": "What drives us",
     "values": [
       {
@@ -160,6 +185,16 @@
           "AI agents, LLM, RAG",
           "CI/CD, Docker, Vercel"
         ]
+      },
+      {
+        "title": "Communication",
+        "items": [
+          "Communication strategy",
+          "Advertising campaigns",
+          "Social media & community management",
+          "Content creation",
+          "Online advertising & media buying"
+        ]
       }
     ]
   },
@@ -185,13 +220,12 @@
       "illustration": "Illustration",
       "web": "Website",
       "app": "Application / SaaS",
+      "campaign": "Campaign & communication",
       "other": "Other"
     },
     "budgets": {
-      "small": "Under €2,000",
-      "medium": "€2,000 – €10,000",
-      "large": "€10,000 – €30,000",
-      "xl": "Over €30,000",
+      "under": "Under {amount}",
+      "over": "Over {amount}",
       "unknown": "To be defined"
     },
     "submit": "Send",
@@ -209,7 +243,7 @@
     }
   },
   "footer": {
-    "tagline": "Digital creative studio. Graphic design & software engineering.",
+    "tagline": "Digital creative studio. Design, software engineering & communication.",
     "rights": "All rights reserved.",
     "basedIn": "Based in Douala, working with clients worldwide.",
     "backToTop": "Back to top"

@@ -7,7 +7,7 @@ import type { Dictionary } from '@/i18n/dictionary'
 import { workPath } from '@/i18n/routes'
 import { cn } from '@/lib/cn'
 import type { ProjectSummary } from '@/lib/projects/schema'
-import { filterProjects, type WorkFilter } from '@/lib/projects/select'
+import { availableFilters, filterProjects, type WorkFilter } from '@/lib/projects/select'
 
 import { ProjectCover } from './ProjectCover'
 import { ProjectRow } from './ProjectRow'
@@ -18,8 +18,6 @@ type Props = {
   dict: Pick<Dictionary, 'disciplines' | 'work'>
   withFilters?: boolean
 }
-
-const FILTERS: readonly WorkFilter[] = ['all', 'design', 'development']
 
 /** Typographic project index with discipline filter and a cursor-side cover preview. */
 export function ProjectIndex({ locale, projects, dict, withFilters = true }: Props) {
@@ -32,7 +30,7 @@ export function ProjectIndex({ locale, projects, dict, withFilters = true }: Pro
     <div className="relative">
       {withFilters ? (
         <div role="group" aria-label={dict.work.filterLabel} className="mb-8 flex flex-wrap gap-2">
-          {FILTERS.map((f) => (
+          {availableFilters(projects).map((f) => (
             <button
               key={f}
               type="button"

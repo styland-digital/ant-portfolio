@@ -2,7 +2,16 @@ import 'server-only'
 
 import { Resend } from 'resend'
 
+import { budgetLabels } from '@/lib/pricing/budget'
+
 import type { ContactInput } from './schema'
+
+/** The studio inbox reads English labels, with the brackets as they stood when sent. */
+const EMAIL_BUDGETS = budgetLabels('en', {
+  under: 'Under {amount}',
+  over: 'Over {amount}',
+  unknown: 'To be defined',
+})
 
 type SendResult = 'sent' | 'unconfigured' | 'failed'
 
@@ -27,7 +36,7 @@ export async function sendContactEmail(input: ContactInput, locale: string): Pro
     ['Email', input.email],
     ['Company', input.company || '—'],
     ['Project type', input.projectType],
-    ['Budget', input.budget],
+    ['Budget', EMAIL_BUDGETS[input.budget]],
     ['Locale', locale],
   ]
   const html = `<table>${rows

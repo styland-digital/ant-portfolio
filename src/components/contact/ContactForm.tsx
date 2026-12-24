@@ -5,13 +5,24 @@ import { useActionState, useState } from 'react'
 import { submitContact } from '@/app/actions/contact'
 import type { Locale } from '@/i18n/config'
 import type { Dictionary } from '@/i18n/dictionary'
-import { budgets, type ContactField, initialContactState, projectTypes } from '@/lib/contact/schema'
+import {
+  type Budget,
+  budgets,
+  type ContactField,
+  initialContactState,
+  projectTypes,
+} from '@/lib/contact/schema'
 
 import { Field, inputClass } from './Field'
 
-type Props = { locale: Locale; dict: Dictionary['contact'] }
+type Props = {
+  locale: Locale
+  dict: Dictionary['contact']
+  /** Budget option labels, formatted on the server (FCFA + euro equivalent). */
+  budgets: Record<Budget, string>
+}
 
-export function ContactForm({ locale, dict }: Props) {
+export function ContactForm({ locale, dict, budgets: budgetText }: Props) {
   const [state, action, pending] = useActionState(submitContact, initialContactState)
   const [startedAt] = useState(() => Date.now())
 
@@ -72,7 +83,7 @@ export function ContactForm({ locale, dict }: Props) {
             <option value="" disabled />
             {budgets.map((b) => (
               <option key={b} value={b} className="bg-ink">
-                {dict.budgets[b]}
+                {budgetText[b]}
               </option>
             ))}
           </select>

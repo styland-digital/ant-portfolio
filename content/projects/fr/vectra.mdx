@@ -16,15 +16,15 @@ export const meta = {
 
 ## Le défi
 
-La prospection B2B mobilise des heures de recherche, de qualification et de relance. L’objectif : confier ce pipeline à une équipe d’agents IA fiable, traçable et capable de tourner en continu.
+La prospection B2B mobilise des heures de recherche, de qualification et de relance. L’objectif : confier ce pipeline à une équipe d’agents IA fiable, traçable et capable de tourner en continu.
 
 ## Notre approche
 
-Trois agents spécialisés se passent le relais :
+Trois agents spécialisés se passent le relais :
 
-1. **Prospecteur** : sourcing des leads.
-2. **Qualification BANT** : score de 0 à 100 sur le budget, l’autorité, le besoin et le calendrier, avec routage automatique.
-3. **Planificateur** : rédaction d’emails personnalisés et prise de rendez-vous.
+1. **Prospecteur** : sourcing des leads.
+2. **Qualification BANT** : score de 0 à 100 sur le budget, l’autorité, le besoin et le calendrier, avec routage automatique.
+3. **Planificateur** : rédaction d’emails personnalisés et prise de rendez-vous.
 
 L’orchestration repose sur CrewAI, avec des points de passage explicites. Celery exécute les tâches longues en file d’attente, pour que l’API ne soit jamais bloquée.
 

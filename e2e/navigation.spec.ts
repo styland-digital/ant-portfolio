@@ -54,6 +54,21 @@ test('a case study opens from the index and links to the next one', async ({ pag
   await expect(page.getByRole('navigation', { name: 'Next project' })).toBeVisible()
 })
 
+test('home presents the three practices as one chain', async ({ page }) => {
+  await page.goto('/en')
+  const practices = page
+    .locator('#pillars-title')
+    .locator('xpath=ancestor::section')
+    .locator('ol > li')
+  await expect(practices).toHaveCount(3)
+  await expect(practices.nth(2)).toContainText('Communication')
+})
+
+test('work filters only list categories that hold projects', async ({ page }) => {
+  await page.goto('/en/work')
+  await expect(page.getByRole('button', { name: 'Communication' })).toHaveCount(0)
+})
+
 test('work filters narrow the list', async ({ page }) => {
   await page.goto('/en/work')
   const rows = page.locator('main ul > li')

@@ -6,9 +6,11 @@ export const projectTypes = [
   'illustration',
   'web',
   'app',
+  'campaign',
   'other',
 ] as const
 export const budgets = ['small', 'medium', 'large', 'xl', 'unknown'] as const
+export type Budget = (typeof budgets)[number]
 
 /** Minimum time (ms) a human needs to fill the form; faster submissions are bots. */
 export const MIN_FILL_MS = 3000

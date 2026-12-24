@@ -7,6 +7,12 @@ test.describe('contact form', () => {
     await page.clock.install({ time: Date.now() - 10_000 })
   })
 
+  test('budgets are quoted in FCFA with their euro equivalent', async ({ page }) => {
+    await page.goto('/fr/contact')
+    const option = page.getByLabel('Budget indicatif').locator('option[value="medium"]')
+    await expect(option).toHaveText(/^500\s000–2\s000\s000\sFCFA \(≈ 760–3\s050\s€\)$/)
+  })
+
   test('shows field errors for an empty submission', async ({ page }) => {
     await page.goto('/en/contact')
     await page.getByRole('button', { name: 'Send' }).click()

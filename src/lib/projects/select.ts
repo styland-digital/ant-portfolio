@@ -1,4 +1,4 @@
-import type { Category, ProjectSummary } from './schema'
+import { categories, type Category, type ProjectSummary } from './schema'
 
 export type WorkFilter = Category | 'all'
 
@@ -15,6 +15,11 @@ export function filterProjects(
   filter: WorkFilter,
 ): ProjectSummary[] {
   return filter === 'all' ? [...projects] : projects.filter((p) => p.category === filter)
+}
+
+/** "all" plus only the categories that hold at least one project: never an empty filter. */
+export function availableFilters(projects: readonly ProjectSummary[]): WorkFilter[] {
+  return ['all', ...categories.filter((c) => projects.some((p) => p.category === c))]
 }
 
 export function featuredProjects(projects: readonly ProjectSummary[], max = 4): ProjectSummary[] {

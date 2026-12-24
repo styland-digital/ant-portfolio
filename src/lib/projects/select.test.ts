@@ -1,7 +1,13 @@
 import { describe, expect, it } from 'vitest'
 
 import type { ProjectSummary } from './schema'
-import { featuredProjects, filterProjects, nextProject, sortProjects } from './select'
+import {
+  availableFilters,
+  featuredProjects,
+  filterProjects,
+  nextProject,
+  sortProjects,
+} from './select'
 
 const make = (slug: string, over: Partial<ProjectSummary> = {}): ProjectSummary => ({
   slug,
@@ -59,5 +65,12 @@ describe('nextProject', () => {
   it('returns undefined for unknown slugs or single-item lists', () => {
     expect(nextProject([a, b], 'zzz')).toBeUndefined()
     expect(nextProject([a], 'a')).toBeUndefined()
+  })
+})
+
+describe('availableFilters', () => {
+  it('only offers categories that hold at least one project', () => {
+    expect(availableFilters([a, b])).toEqual(['all', 'design', 'development'])
+    expect(availableFilters([a])).toEqual(['all', 'development'])
   })
 })

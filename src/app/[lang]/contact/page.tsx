@@ -7,6 +7,7 @@ import { LineReveal } from '@/components/motion/LineReveal'
 import { isLocale } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionary'
 import { routes } from '@/i18n/routes'
+import { budgetLabels } from '@/lib/pricing/budget'
 import { pageMetadata } from '@/lib/seo/metadata'
 import { calUrl } from '@/lib/site'
 
@@ -44,7 +45,11 @@ export default async function ContactPage({ params }: PageProps<'/[lang]/contact
           <h2 id="form-title" className="mb-10 text-h3 font-semibold">
             {dict.contact.formTitle}
           </h2>
-          <ContactForm locale={lang} dict={dict.contact} />
+          <ContactForm
+            locale={lang}
+            dict={dict.contact}
+            budgets={budgetLabels(lang, dict.contact.budgets)}
+          />
         </section>
       </div>
     </div>
