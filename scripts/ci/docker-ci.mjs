@@ -6,12 +6,12 @@
  *   pnpm ci:docker --report   also publish the result as the `ci/docker` commit status on GitHub
  *
  * Steps: snapshot HEAD (git archive) → build ci/Dockerfile → run ci/run-ci.sh in the container
- * (host pnpm store mounted for speed) → TruffleHog on the git history → commitlint on main..HEAD.
+ * (pnpm store in a persistent Docker volume) → TruffleHog on the git history → commitlint on main..HEAD.
  */
 import { execFileSync, spawnSync } from 'node:child_process'
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { dirname, join, resolve } from 'node:path'
+import { join, resolve } from 'node:path'
 
 const IMAGE = 'ant-portfolio-ci:latest'
 const TRUFFLEHOG = 'trufflesecurity/trufflehog:3.101.0'
@@ -25,10 +25,8 @@ const docker = (...args) => run('docker', args)
 
 const sha = git('rev-parse', 'HEAD')
 const repo = resolve('.')
-// `pnpm store path` ends with the store version (…/v11); pnpm appends it again inside the container.
-const store = dirname(
-  execFileSync('pnpm', ['store', 'path'], { encoding: 'utf8', shell: true }).trim(),
-)
+// Linux pnpm store, persisted in a Docker volume across runs (the Windows store is unusable here).
+const STORE_VOLUME = 'ant-portfolio-pnpm-store'
 const snapshot = join(tmpdir(), 'ant-portfolio-ci', sha.slice(0, 12))
 
 function status(state, description) {
@@ -88,9 +86,9 @@ const ok = docker(
   '--init',
   '--ipc=host',
   '-v',
-  `${snapshot}:/work`,
+  `${snapshot}:/src`,
   '-v',
-  `${store}:/pnpm-store`,
+  `${STORE_VOLUME}:/pnpm-store`,
   IMAGE,
 )
 const summary = (() => {

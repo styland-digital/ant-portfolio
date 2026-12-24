@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Runs inside the CI container on a clean snapshot of HEAD mounted at /work.
+# Runs inside the CI container. The clean snapshot of HEAD is mounted at /src and copied to
+# /work, on the container filesystem: a Windows bind mount is ~10× slower for node_modules.
 # Same gates, same order as .github/workflows/ci.yml. Fails fast.
 set -euo pipefail
 
@@ -9,20 +10,21 @@ step() {
   echo "::group::${name}"
   if "$@"; then
     echo "::endgroup::"
-    printf '✔ %-28s %4ss\n' "$name" "$((SECONDS - start))" | tee -a /work/.ci-summary
+    printf '✔ %-28s %4ss\n' "$name" "$((SECONDS - start))" | tee -a /src/.ci-summary
   else
     echo "::endgroup::"
-    printf '✖ %-28s %4ss\n' "$name" "$((SECONDS - start))" | tee -a /work/.ci-summary
+    printf '✖ %-28s %4ss\n' "$name" "$((SECONDS - start))" | tee -a /src/.ci-summary
     exit 1
   fi
 }
 
+: > /src/.ci-summary
+cp -a /src/. /work && rm -f /work/.ci-summary
 cd /work
-: > .ci-summary
 # The snapshot has no .git: some checks rely on `git ls-files`.
 git init -q && git add -A >/dev/null
 
-step "install"          pnpm install --frozen-lockfile --prefer-offline --store-dir /pnpm-store --package-import-method copy
+step "install"          pnpm install --frozen-lockfile --prefer-offline --store-dir /pnpm-store
 step "format"           pnpm format:check
 step "lint"             pnpm lint
 step "typecheck"        pnpm typecheck
