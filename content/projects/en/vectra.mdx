@@ -1,0 +1,36 @@
+export const meta = {
+  title: 'Vectra',
+  client: 'Internal project',
+  year: 2025,
+  category: 'development',
+  disciplines: ['ai', 'saas', 'full-stack'],
+  services: ['AI agent architecture', 'Back-end engineering', 'SaaS interface'],
+  summary: 'AI agent platform automating B2B sales prospecting, from lead to booked meeting.',
+  stack: ['Python', 'FastAPI', 'CrewAI', 'Celery', 'Redis', 'PostgreSQL', 'Next.js', 'Docker'],
+  accent: '#ff6b3d',
+  repoUrl: 'https://github.com/styland-digital/vectra',
+  featured: true,
+  order: 3,
+}
+
+## The challenge
+
+B2B prospecting eats hours of research, qualification and follow-up. The goal: hand that pipeline to a team of AI agents that is reliable, auditable and able to run continuously.
+
+## Our approach
+
+Three specialised agents hand work to each other:
+
+1. **Prospector**: sources leads.
+2. **BANT qualifier**: scores budget, authority, need and timeline from 0 to 100, with automatic routing.
+3. **Scheduler**: writes personalised emails and books meetings.
+
+Orchestration runs on CrewAI with explicit hand-off points. Celery runs long jobs in a queue so the API is never blocked.
+
+## Highlights
+
+- Multi-tenant SaaS with strict per-organisation data isolation
+- Audit log of every agent action
+- Rate limiting on every external API call
+
+<Placeholder label="Agent pipeline diagram [TO PROVIDE]" ratio="16/9" />

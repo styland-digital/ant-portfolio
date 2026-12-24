@@ -1,39 +1,42 @@
-﻿# Dependencies
+# Dependencies
 node_modules
-/.pnp
-.pnp.js
-.yarn/install-state.gz
-
-# Testing
-/coverage
 
 # Next.js
 /.next/
 /out/
+next-env.d.ts
+*.tsbuildinfo
 
-# Production
-/build
+# Tests & audits
+/coverage
+/playwright-report
+/test-results
+/blob-report
+/.lighthouseci
 
-# Misc
-.DS_Store
-*.pem
+# Design research raw captures (heavy, regenerable). Curated boards live in docs/design/research/boards
+/docs/design/research/captures/
 
-# Debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-
-# Local env files
-.env*.local
+# Env & secrets
 .env
+.env*.local
+*.pem
+*.key
 
 # Vercel
 .vercel
 
-# TypeScript
-*.tsbuildinfo
-next-env.d.ts
+# OS / editors
+.DS_Store
+Thumbs.db
 
-# Sitemap
-public/sitemap*.xml
-public/robots.txt
+# Claude Code local settings
+.claude/settings.local.json
+
+# Logs
+npm-debug.log*
+pnpm-debug.log*
+
+# Local Docker CI reports
+/.ci/
+.ci-summary

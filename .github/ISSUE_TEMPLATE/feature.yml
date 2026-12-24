@@ -1,0 +1,11 @@
+name: Feature / design change
+description: Propose a feature, section, or design change
+labels: [enhancement]
+body:
+  - type: textarea
+    id: goal
+    attributes: { label: Goal (which prospect, which outcome) }
+    validations: { required: true }
+  - type: textarea
+    id: refs
+    attributes: { label: References (Awwwards / Dribbble / CSSDA URLs) }

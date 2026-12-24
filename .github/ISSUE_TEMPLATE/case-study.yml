@@ -1,0 +1,17 @@
+name: New case study
+description: Add a project to the portfolio
+labels: [content]
+body:
+  - type: input
+    id: slug
+    attributes: { label: Slug (kebab-case) }
+    validations: { required: true }
+  - type: dropdown
+    id: discipline
+    attributes:
+      label: Main discipline
+      options: [branding, packaging, illustration, identity, web-design, full-stack, mobile, saas]
+    validations: { required: true }
+  - type: textarea
+    id: brief
+    attributes: { label: Client, year, brief, outcome, assets location }

@@ -1,0 +1,15 @@
+name: Bug
+description: Something is broken on the site
+labels: [bug]
+body:
+  - type: input
+    id: url
+    attributes: { label: Page URL, placeholder: 'https://…' }
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes: { label: What happens vs. what should happen }
+    validations: { required: true }
+  - type: input
+    id: env
+    attributes: { label: Browser / device / locale }

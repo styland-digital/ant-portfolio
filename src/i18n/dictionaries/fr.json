@@ -1,0 +1,256 @@
+{
+  "meta": {
+    "siteName": "Styland Digital",
+    "title": "Styland Digital — Studio de création digitale",
+    "description": "Studio de création digitale. Identité de marque, packaging, illustration, applications web complexes et campagnes de communication : de l’idée à l’audience.",
+    "ogAlt": "Styland Digital — Studio de création digitale"
+  },
+  "a11y": {
+    "skipToContent": "Aller au contenu",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "mainNav": "Navigation principale",
+    "switchLanguage": "Switch to English",
+    "external": "(s’ouvre dans un nouvel onglet)"
+  },
+  "nav": {
+    "home": "Accueil",
+    "work": "Projets",
+    "studio": "Studio",
+    "contact": "Contact",
+    "cta": "Démarrer un projet"
+  },
+  "home": {
+    "eyebrow": "Studio de création digitale",
+    "titleLines": ["Des marques", "qu’on retient,", "des produits", "qui tiennent."],
+    "intro": "Nous donnons une identité à votre projet, nous construisons le site ou l’application qui le porte, puis nous le faisons connaître. Une seule équipe, de l’idée à l’audience.",
+    "scrollHint": "Défiler",
+    "pillarsLabel": "Services",
+    "pillarsTitle": "Trois pôles, une seule chaîne",
+    "pillarsIntro": "Vous nous confiez un projet : nous créons sa marque, nous construisons son produit, puis nous lançons les campagnes qui lui apportent son audience.",
+    "pillars": [
+      {
+        "index": "01",
+        "step": "Créer la marque",
+        "title": "Design graphique",
+        "text": "Une direction artistique claire, déclinée sur chaque point de contact.",
+        "services": [
+          "Identité & branding",
+          "Packaging",
+          "Illustration",
+          "Direction artistique",
+          "Supports éditoriaux"
+        ]
+      },
+      {
+        "index": "02",
+        "step": "Construire le produit",
+        "title": "Développement full stack",
+        "text": "Des applications web robustes, conçues pour durer et pour grandir.",
+        "services": [
+          "Applications SaaS",
+          "Plateformes métier",
+          "Design produit & UX",
+          "Agents IA & automatisation",
+          "Sites sur mesure"
+        ]
+      },
+      {
+        "index": "03",
+        "step": "Faire connaître",
+        "title": "Communication",
+        "text": "Des campagnes pensées pour trouver votre audience, en ligne comme hors ligne.",
+        "services": [
+          "Campagnes publicitaires",
+          "Campagnes digitales & social ads",
+          "Gestion des réseaux sociaux",
+          "Stratégie de contenu",
+          "Plan média & lancement"
+        ]
+      }
+    ],
+    "workTitle": "Projets sélectionnés",
+    "workLink": "Tous les projets",
+    "processTitle": "Notre méthode",
+    "process": [
+      {
+        "title": "Comprendre",
+        "text": "Ateliers, recherche et audit : on cerne votre marché, vos utilisateurs et vos contraintes."
+      },
+      {
+        "title": "Concevoir",
+        "text": "Pistes créatives, prototypes et architecture technique, validés avec vous à chaque étape."
+      },
+      {
+        "title": "Produire",
+        "text": "Exécution graphique et développement en itérations courtes, testés et documentés."
+      },
+      {
+        "title": "Accompagner",
+        "text": "Mise en production, transmission des fichiers sources et suivi après le lancement."
+      }
+    ],
+    "ctaTitle": "Un projet en tête ?",
+    "ctaText": "Parlons-en. Réponse sous 48 heures ouvrées."
+  },
+  "work": {
+    "title": "Projets",
+    "intro": "Identités, packagings, illustrations, applications et campagnes : une sélection de nos réalisations.",
+    "filterLabel": "Filtrer par discipline",
+    "filters": {
+      "all": "Tout",
+      "design": "Design",
+      "development": "Développement",
+      "communication": "Communication"
+    },
+    "empty": "Aucun projet dans cette catégorie pour l’instant.",
+    "placeholder": "Bientôt",
+    "view": "Voir le projet",
+    "count": "projets"
+  },
+  "caseStudy": {
+    "client": "Client",
+    "year": "Année",
+    "disciplines": "Disciplines",
+    "services": "Prestations",
+    "stack": "Technologies",
+    "live": "Voir le site",
+    "repo": "Code source",
+    "next": "Projet suivant",
+    "back": "Retour aux projets",
+    "placeholderNotice": "Étude de cas en préparation : visuels et contenus à venir."
+  },
+  "disciplines": {
+    "branding": "Branding",
+    "identity": "Identité visuelle",
+    "packaging": "Packaging",
+    "illustration": "Illustration",
+    "art-direction": "Direction artistique",
+    "web-design": "Web design",
+    "product-design": "Design produit",
+    "full-stack": "Full stack",
+    "saas": "SaaS",
+    "ai": "IA",
+    "mobile": "Mobile",
+    "campaign": "Campagne",
+    "social-media": "Réseaux sociaux",
+    "content": "Contenu"
+  },
+  "studio": {
+    "title": "Le studio",
+    "intro": "Styland Digital réunit designers, ingénieurs et communicants autour d’une conviction : une marque forte, un produit solide et une communication juste se construisent ensemble.",
+    "valuesTitle": "Ce qui nous guide",
+    "values": [
+      {
+        "title": "Le sens avant l’effet",
+        "text": "Chaque choix graphique ou technique répond à un objectif mesurable."
+      },
+      {
+        "title": "Le détail comme standard",
+        "text": "Typographie, performance, accessibilité : rien n’est laissé au hasard."
+      },
+      {
+        "title": "La transparence",
+        "text": "Planning clair, livrables documentés, fichiers sources remis."
+      }
+    ],
+    "capabilitiesTitle": "Savoir-faire",
+    "capabilities": [
+      {
+        "title": "Design",
+        "items": [
+          "Plateformes de marque",
+          "Logotypes & systèmes visuels",
+          "Packaging & étiquettes",
+          "Illustration éditoriale",
+          "Chartes graphiques"
+        ]
+      },
+      {
+        "title": "Produit",
+        "items": [
+          "Recherche utilisateur",
+          "Wireframes & prototypes",
+          "Design systems",
+          "Motion design d’interface"
+        ]
+      },
+      {
+        "title": "Ingénierie",
+        "items": [
+          "Next.js, React, TypeScript",
+          "Node.js, Python, FastAPI",
+          "PostgreSQL, Redis",
+          "Architecture multi-tenant",
+          "Agents IA, LLM, RAG",
+          "CI/CD, Docker, Vercel"
+        ]
+      },
+      {
+        "title": "Communication",
+        "items": [
+          "Stratégie de communication",
+          "Campagnes publicitaires",
+          "Social media & community management",
+          "Création de contenus",
+          "Publicité en ligne & achat média"
+        ]
+      }
+    ]
+  },
+  "contact": {
+    "title": "Parlons de votre projet",
+    "intro": "Décrivez votre besoin en quelques lignes ou réservez directement un appel découverte de 30 minutes.",
+    "bookTitle": "Appel découverte",
+    "bookText": "30 minutes en visio pour cadrer votre projet, sans engagement.",
+    "bookCta": "Réserver un créneau",
+    "formTitle": "Écrire au studio",
+    "fields": {
+      "name": "Nom",
+      "email": "Email",
+      "company": "Entreprise (optionnel)",
+      "projectType": "Type de projet",
+      "budget": "Budget indicatif",
+      "message": "Votre projet",
+      "honeypot": "Ne pas remplir ce champ"
+    },
+    "projectTypes": {
+      "branding": "Branding & identité",
+      "packaging": "Packaging",
+      "illustration": "Illustration",
+      "web": "Site web",
+      "app": "Application / SaaS",
+      "campaign": "Campagne & communication",
+      "other": "Autre"
+    },
+    "budgets": {
+      "under": "Moins de {amount}",
+      "over": "Plus de {amount}",
+      "unknown": "À définir"
+    },
+    "submit": "Envoyer",
+    "sending": "Envoi…",
+    "success": "Merci ! Votre message est bien arrivé. Nous revenons vers vous sous 48 heures ouvrées.",
+    "errors": {
+      "name": "Indiquez votre nom (2 à 100 caractères).",
+      "email": "Indiquez une adresse email valide.",
+      "message": "Décrivez votre projet en 20 à 5 000 caractères.",
+      "projectType": "Choisissez un type de projet.",
+      "budget": "Choisissez un budget.",
+      "rateLimited": "Trop de messages envoyés. Réessayez dans quelques minutes.",
+      "unavailable": "L’envoi est momentanément indisponible. Réservez un appel ou réessayez plus tard.",
+      "generic": "Une erreur est survenue. Réessayez dans un instant."
+    }
+  },
+  "footer": {
+    "tagline": "Studio de création digitale. Design, ingénierie logicielle & communication.",
+    "rights": "Tous droits réservés.",
+    "basedIn": "Basé à Douala, au service de clients partout dans le monde.",
+    "backToTop": "Haut de page"
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "text": "Cette page n’existe pas ou a été déplacée.",
+    "back": "Retour à l’accueil"
+  }
+}
