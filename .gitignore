@@ -36,3 +36,7 @@ Thumbs.db
 # Logs
 npm-debug.log*
 pnpm-debug.log*
+
+# Local Docker CI reports
+/.ci/
+.ci-summary

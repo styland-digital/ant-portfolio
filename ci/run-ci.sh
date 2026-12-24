@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# Runs inside the CI container on a clean snapshot of HEAD mounted at /work.
+# Same gates, same order as .github/workflows/ci.yml. Fails fast.
+set -euo pipefail
+
+step() {
+  local name="$1"; shift
+  local start=$SECONDS
+  echo "::group::${name}"
+  if "$@"; then
+    echo "::endgroup::"
+    printf '✔ %-28s %4ss\n' "$name" "$((SECONDS - start))" | tee -a /work/.ci-summary
+  else
+    echo "::endgroup::"
+    printf '✖ %-28s %4ss\n' "$name" "$((SECONDS - start))" | tee -a /work/.ci-summary
+    exit 1
+  fi
+}
+
+cd /work
+: > .ci-summary
+# The snapshot has no .git: some checks rely on `git ls-files`.
+git init -q && git add -A >/dev/null
+
+step "install"          pnpm install --frozen-lockfile --prefer-offline --store-dir /pnpm-store --package-import-method copy
+step "format"           pnpm format:check
+step "lint"             pnpm lint
+step "typecheck"        pnpm typecheck
+step "file size"        pnpm check:file-size
+step "i18n parity"      pnpm check:i18n
+step "unit tests"       pnpm test
+step "dead code (knip)" pnpm knip
+step "secrets"          pnpm secrets
+step "audit (prod)"     pnpm audit --prod --audit-level=high
+step "build"            pnpm build
+step "e2e + axe"        pnpm test:e2e
+CHROME_PATH="$(ls -d /ms-playwright/chromium-*/chrome-linux*/chrome | head -1)"
+export CHROME_PATH
+step "lighthouse"       pnpm exec lhci autorun
+
+echo
+echo "All gates passed."

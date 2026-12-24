@@ -19,13 +19,14 @@ Next 16 a changé des API (`params` asynchrones, `proxy.ts` au lieu de `middlewa
 
 ## Commandes
 
-| Commande               | Rôle                                                                     |
-| ---------------------- | ------------------------------------------------------------------------ |
-| `pnpm dev`             | Serveur de dev                                                           |
-| `pnpm verify`          | Format + lint + types + taille des fichiers + parité i18n + tests + knip |
-| `pnpm verify:full`     | `verify` + build + e2e Playwright (avant chaque PR)                      |
-| `pnpm test:e2e`        | Playwright (desktop, mobile, reduced-motion, axe)                        |
-| `pnpm design:research` | Captures Playwright des références design (voir plus bas)                |
+| Commande                | Rôle                                                                                                           |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `pnpm dev`              | Serveur de dev                                                                                                 |
+| `pnpm verify`           | Format + lint + types + taille des fichiers + parité i18n + tests + knip                                       |
+| `pnpm verify:full`      | `verify` + build + e2e Playwright (avant chaque PR)                                                            |
+| `pnpm test:e2e`         | Playwright (desktop, mobile, reduced-motion, axe)                                                              |
+| `pnpm ci:docker:report` | **CI officielle** : tout le pipeline dans Docker sur `HEAD`, puis publication du statut `ci/docker` sur GitHub |
+| `pnpm design:research`  | Captures Playwright des références design (voir plus bas)                                                      |
 
 ## Architecture
 
@@ -59,7 +60,8 @@ scripts/                outillage (qualité, recherche design)
 
 - Jamais de commit ni de push sur `main` (bloqué localement et par la protection de branche).
 - Branches `<type>/<kebab-name>` : `feat/`, `fix/`, `design/`, `content/`, `chore/`…
-- Commits en Conventional Commits (commitlint). PR obligatoire, CI verte obligatoire. **Seul l'utilisateur merge.**
+- Commits en Conventional Commits (commitlint). PR obligatoire. **Seul l'utilisateur merge.**
+- **CI = Docker local** : le compte GitHub n'a pas de crédits Actions. `pnpm ci:docker:report` (image `ci/Dockerfile`) rejoue tout `ci.yml` sur un instantané propre de `HEAD`, avec TruffleHog sur l'historique et commitlint sur la branche, puis publie le statut `ci/docker`. La protection de `main` exige ce statut. Les workflows Actions restent en `workflow_dispatch`, prêts à être réactivés.
 - Workflow : `/review`, puis `/pre-pr`.
 
 ## Design : décisions fondées sur des preuves

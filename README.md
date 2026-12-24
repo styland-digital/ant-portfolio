@@ -14,14 +14,15 @@ pnpm dev              # http://localhost:3000 → redirige vers /fr ou /en
 
 ## Qualité
 
-| Commande           | Ce qu'elle vérifie                                                                  |
-| ------------------ | ----------------------------------------------------------------------------------- |
-| `pnpm verify`      | Prettier, ESLint (typé strict), tsc, taille des fichiers, parité i18n, Vitest, knip |
-| `pnpm verify:full` | `verify`, puis build, puis Playwright (navigation, contact, axe WCAG 2.2 AA)        |
-| `pnpm secrets`     | secretlint                                                                          |
+| Commande                | Ce qu'elle vérifie                                                                      |
+| ----------------------- | --------------------------------------------------------------------------------------- |
+| `pnpm verify`           | Prettier, ESLint (typé strict), tsc, taille des fichiers, parité i18n, Vitest, knip     |
+| `pnpm verify:full`      | `verify`, puis build, puis Playwright (navigation, contact, axe WCAG 2.2 AA)            |
+| `pnpm secrets`          | secretlint                                                                              |
+| `pnpm ci:docker:report` | CI complète dans Docker (sur `HEAD`), qui publie le statut `ci/docker` exigé par `main` |
 
 Les hooks Git bloquent les commits sur `main`, les messages hors Conventional Commits, les secrets et le code non conforme.
-La CI GitHub (`.github/workflows`) rejoue tout cela, et ajoute TruffleHog, CodeQL, la revue des dépendances et les budgets Lighthouse.
+La CI tourne **dans Docker en local** (`ci/Dockerfile`, sans crédits GitHub Actions). Elle rejoue tout cela, ajoute TruffleHog, commitlint et les budgets Lighthouse, puis publie le statut `ci/docker` sur le commit. Les workflows `.github/workflows` (avec CodeQL et la revue des dépendances) sont prêts, en déclenchement manuel.
 
 ## Contenu
 

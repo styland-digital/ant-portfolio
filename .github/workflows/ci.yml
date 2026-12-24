@@ -1,10 +1,10 @@
 name: CI
 
+# GitHub Actions has no credits on this account: the blocking gate is the local Docker CI
+# (`pnpm ci:docker:report`, which publishes the `ci/docker` commit status). This workflow is
+# kept identical and runnable by hand for when credits are available again.
 on:
-  pull_request:
-  push:
-    branches: [main]
-  merge_group:
+  workflow_dispatch:
 
 permissions:
   contents: read

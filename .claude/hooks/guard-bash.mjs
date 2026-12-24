@@ -10,7 +10,8 @@ const cmd = String(input?.tool_input?.command ?? '')
 
 const RULES = [
   [
-    /--no-verify\b|\bgit\s+commit\b.*\s-n\b|LEFTHOOK=0|HUSKY=0/,
+    // Within one git command (not prose that merely mentions the flag).
+    /\bgit\s+(commit|push|merge|rebase|am|cherry-pick)\b[^|;&\n]*(--no-verify\b|\s-n\b)|\b(LEFTHOOK|HUSKY)=0\b/,
     'Bypassing git hooks is forbidden. Fix the failing check instead.',
   ],
   [

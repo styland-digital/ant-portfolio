@@ -8,4 +8,4 @@ description: Gate and open a pull request — runs the full local verification, 
 3. Run `/review`. Proceed only on **READY FOR PR**.
 4. Ensure commits follow Conventional Commits (`git log main..HEAD --oneline`).
 5. Ask the user before pushing. Then `git push -u origin <branch>` and `gh pr create` filling `.github/pull_request_template.md` (summary, screenshots for UI, test plan, review verdicts).
-6. Watch `gh pr checks --watch`. If CI fails, fix on the branch. Never merge yourself: the user merges.
+6. Run `pnpm ci:docker:report` on the pushed HEAD (GitHub Actions has no credits). It runs every CI gate in Docker and publishes the `ci/docker` status required by `main`. If it fails: fix, commit, push, rerun. Never merge yourself: the user merges.
