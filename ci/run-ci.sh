@@ -48,5 +48,8 @@ lighthouse() {
 }
 step "lighthouse (prod)" lighthouse
 
+# Not a gate: drop packages no longer in the lockfile, so the store volume does not grow forever.
+pnpm store prune --store-dir /pnpm-store >/dev/null 2>&1 || true
+
 echo
 echo "All gates passed."

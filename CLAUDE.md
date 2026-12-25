@@ -26,6 +26,7 @@ Next 16 a changé des API (`params` asynchrones, `proxy.ts` au lieu de `middlewa
 | `pnpm verify:full`      | `verify` + build + e2e Playwright (avant chaque PR)                                                            |
 | `pnpm test:e2e`         | Playwright (desktop, mobile, reduced-motion, axe)                                                              |
 | `pnpm ci:docker:report` | **CI officielle** : tout le pipeline dans Docker sur `HEAD`, puis publication du statut `ci/docker` sur GitHub |
+| `pnpm ci:docker:clean`  | Supprime tout ce que la CI Docker garde entre deux runs (image, volumes pnpm, instantanés)                     |
 | `pnpm design:research`  | Captures Playwright des références design (voir plus bas)                                                      |
 
 ## Architecture
@@ -61,7 +62,7 @@ scripts/                outillage (qualité, recherche design)
 - Jamais de commit ni de push sur `main` (bloqué localement et par la protection de branche).
 - Branches `<type>/<kebab-name>` : `feat/`, `fix/`, `design/`, `content/`, `chore/`…
 - Commits en Conventional Commits (commitlint). PR obligatoire. **Seul l'utilisateur merge.**
-- **CI = Docker local** : le compte GitHub n'a pas de crédits Actions. `pnpm ci:docker:report` (image `ci/Dockerfile`) rejoue tout `ci.yml` sur un instantané propre de `HEAD`, avec TruffleHog sur l'historique et commitlint sur la branche, puis publie le statut `ci/docker`. La protection de `main` exige ce statut. Les workflows Actions restent en `workflow_dispatch`, prêts à être réactivés.
+- **CI = Docker local** : le compte GitHub n'a pas de crédits Actions. `pnpm ci:docker:report` (image `ci/Dockerfile`) rejoue tout `ci.yml` sur un instantané propre de `HEAD`, avec TruffleHog sur l'historique et commitlint sur la branche, puis publie le statut `ci/docker`. Chaque run, réussi ou non, supprime son instantané et les images CI périmées ; `pnpm ci:docker:clean` libère le reste. La protection de `main` exige ce statut. Les workflows Actions restent en `workflow_dispatch`, prêts à être réactivés.
 - Workflow : `/review`, puis `/pre-pr`.
 
 ## Design : décisions fondées sur des preuves

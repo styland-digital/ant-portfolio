@@ -20,6 +20,7 @@ pnpm dev              # http://localhost:3000 → redirige vers /fr ou /en
 | `pnpm verify:full`      | `verify`, puis build, puis Playwright (navigation, contact, axe WCAG 2.2 AA)            |
 | `pnpm secrets`          | secretlint                                                                              |
 | `pnpm ci:docker:report` | CI complète dans Docker (sur `HEAD`), qui publie le statut `ci/docker` exigé par `main` |
+| `pnpm ci:docker:clean`  | Supprime tout ce que la CI Docker garde entre deux runs (image, volumes, instantanés)   |
 
 Les hooks Git bloquent les commits sur `main`, les messages hors Conventional Commits, les secrets et le code non conforme.
 La CI tourne **dans Docker en local** (`ci/Dockerfile`, sans crédits GitHub Actions). Elle rejoue tout cela, ajoute TruffleHog, commitlint et les budgets Lighthouse, puis publie le statut `ci/docker` sur le commit. Les workflows `.github/workflows` (avec CodeQL et la revue des dépendances) sont prêts, en déclenchement manuel.

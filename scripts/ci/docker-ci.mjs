@@ -6,15 +6,25 @@
  *   pnpm ci:docker --report   also publish the result as the `ci/docker` commit status on GitHub
  *
  * Steps: snapshot HEAD (git archive) → build ci/Dockerfile → run ci/run-ci.sh in the container
- * (pnpm store in a persistent Docker volume) → TruffleHog on the git history → commitlint on main..HEAD.
+ * (pnpm store in a persistent Docker volume) → TruffleHog on the git history → commitlint on main..HEAD
+ * → clean-up: the snapshot and stale CI images are removed, passed or failed (`pnpm ci:docker:clean`
+ * removes the rest).
  */
 import { execFileSync, spawnSync } from 'node:child_process'
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 
-const IMAGE = 'styland-portfolio-ci:latest'
-const TRUFFLEHOG = 'trufflesecurity/trufflehog:3.101.0'
+import {
+  CACHE_VOLUME,
+  diskUsage,
+  IMAGE,
+  LABEL,
+  SNAPSHOTS,
+  STORE_VOLUME,
+  tidy,
+  TRUFFLEHOG,
+} from './docker-resources.mjs'
+
 const CONTEXT = 'ci/docker'
 const report = process.argv.includes('--report')
 
@@ -27,11 +37,7 @@ const sha = git('rev-parse', 'HEAD')
 // The real git directory: in a worktree, `.git` is only a pointer file TruffleHog cannot clone.
 const gitDir = resolve(git('rev-parse', '--git-common-dir'))
 const branch = git('rev-parse', '--abbrev-ref', 'HEAD')
-// Linux pnpm store, persisted in a Docker volume across runs (the Windows store is unusable here).
-const STORE_VOLUME = 'styland-portfolio-pnpm-store'
-// Registry metadata cache: pnpm checks every lockfile entry against its supply-chain policies.
-const CACHE_VOLUME = 'styland-portfolio-pnpm-cache'
-const snapshot = join(tmpdir(), 'styland-portfolio-ci', sha.slice(0, 12))
+const snapshot = join(SNAPSHOTS, sha.slice(0, 12))
 
 function status(state, description) {
   if (!report) return
@@ -60,8 +66,19 @@ function status(state, description) {
   console.log(`↗ ${CONTEXT}: ${state} on ${sha.slice(0, 12)}`)
 }
 
+/** Leaves the disk as it was before the run (see docker-resources.mjs), then reports Docker's use. */
+function cleanUp() {
+  // Lighthouse reports outlive the snapshot, for diagnosis (.ci/ is git-ignored).
+  const reports = join(snapshot, '.lighthouseci')
+  if (existsSync(reports)) cpSync(reports, join('.ci', 'lighthouseci'), { recursive: true })
+  tidy(snapshot)
+  const usage = diskUsage()
+  if (usage) console.log(`🧹 Snapshot and stale CI images removed. Docker disk use: ${usage}`)
+}
+
 function fail(reason) {
   console.error(`\n✖ Local CI failed: ${reason}`)
+  cleanUp()
   status('failure', `Failed: ${reason}`)
   process.exit(1)
 }
@@ -86,7 +103,7 @@ const extract = spawnSync('tar', ['-xf', '-'], {
 if (extract.status !== 0) fail('snapshot extraction')
 
 // 2. Image (cached after the first build).
-if (!docker('build', '-q', '-t', IMAGE, 'ci')) fail('docker build')
+if (!docker('build', '-q', '--label', LABEL, '-t', IMAGE, 'ci')) fail('docker build')
 
 // 3. All gates in the container.
 const started = Date.now()
@@ -156,4 +173,4 @@ writeFileSync(
 )
 console.log(`\n${summary}\n✔ Local CI passed in ${minutes} min`)
 status('success', `All gates passed in ${minutes} min (Docker)`)
-rmSync(snapshot, { recursive: true, force: true })
+cleanUp()
