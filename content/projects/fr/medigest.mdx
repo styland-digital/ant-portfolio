@@ -1,32 +1,124 @@
 export const meta = {
-  title: 'Medigest',
-  client: 'Projet interne',
-  year: 2025,
+  title: 'MediGest',
+  client: 'Centre Médical de la Police (Douala et Bafoussam)',
+  year: 2026,
   category: 'development',
-  disciplines: ['saas', 'ai', 'full-stack'],
-  services: ['Design produit', 'Développement full stack', 'Intégration IA'],
-  summary: 'Plateforme de gestion hospitalière avec tableau de bord d’aide à la décision par l’IA.',
-  stack: ['Next.js', 'TypeScript', 'Node.js', 'PostgreSQL', 'Prisma', 'OCR', 'LLM'],
-  accent: '#7ad7ff',
-  liveUrl: 'https://medigest-eta.vercel.app',
+  disciplines: ['full-stack', 'saas', 'ai'],
+  services: [
+    'Conception produit',
+    'Développement full stack',
+    'Application installable (PWA)',
+    'Intégration IA',
+    'Déploiement',
+  ],
+  summary:
+    'Dossiers patients, salle d’attente, pharmacie, caisse, facturation et comptabilité : un seul outil pour faire tourner un centre médical jour et nuit, même quand le réseau coupe.',
+  stack: [
+    'Next.js 16',
+    'React 19',
+    'TypeScript',
+    'Prisma 7',
+    'MariaDB',
+    'Tailwind CSS 4',
+    'shadcn/ui',
+    'Zustand',
+    'Serwist (PWA)',
+    'SSE',
+  ],
+  cover: {
+    src: '/projects/medigest/00-couverture.jpg',
+    alt: 'Un MacBook et un iPad posés sur une table de verre, fond bleu nuit : le tableau de bord et la liste des patients de MediGest. À gauche, le titre « MediGest » et la phrase « La gestion hospitalière du Centre Médical de la Police ».',
+  },
+  accent: '#1d4ed8',
   featured: true,
-  order: 4,
+  order: 1,
+  contact: { phones: ['+237 656 631 584'] },
 }
 
 ## Le défi
 
-Dans de nombreux hôpitaux d’Afrique francophone, le dossier patient est encore sur papier. Medigest devait numériser les dossiers, les rendez-vous, la pharmacie et la facturation, tout en absorbant des années d’archives scannées ou photographiées.
+Le Centre Médical de la Police de Douala fonctionne jour et nuit. L’accueil, la caisse, la pharmacie et la comptabilité y travaillent sur des postes partagés, avec un réseau et une électricité instables.
+
+Il fallait un outil unique pour tout le parcours, de l’arrivée du patient à la clôture des comptes. Il devait rester fiable quand une requête est coupée en route, et ne rien laisser lisible d’une session à l’autre. Il devait aussi pouvoir s’installer dans d’autres centres, chacun avec sa propre base, en ligne ou sur un serveur local.
+
+<Figure
+  src="/projects/medigest/01-tableau-de-bord.jpg"
+  alt="Le tableau de bord dans une fenêtre de navigateur : contrôle des caisses ouvertes et indicateurs clés (utilisateurs, produits, factures, revenus)."
+  width={2400}
+  height={1350}
+  caption="Tableau de bord"
+/>
+
+<Figure
+  src="/projects/medigest/02-salle-d-attente.jpg"
+  alt="La salle d’attente du jour : compteurs « en attente », « en consultation », « terminés », puis les fiches des patients classées par statut et priorité."
+  width={2400}
+  height={1350}
+  caption="Mise à jour en temps réel"
+/>
 
 ## Notre approche
 
-Un pipeline **OCR** ingère les documents historiques et les normalise dans la base. Une couche d’analyse alimente ensuite un tableau de bord d’aide à la décision destiné aux médecins et aux administrateurs.
+MediGest couvre tout le parcours : dossiers patients et ayants droit, salle d’attente en temps réel, services et kits de soins, pharmacie avec inventaire, caisses multiples et gardes, facturation, assurance, dépenses, budgets et comptabilité (journal, grand livre, balance). Six rôles, du développeur au visiteur en lecture seule, délimitent qui voit et fait quoi. Les écrans se mettent à jour en direct, et l’application s’installe comme une app sur ordinateur et sur téléphone.
 
-## Points clés
+<Figure
+  src="/projects/medigest/03-facturation.jpg"
+  alt="La gestion des factures : chiffre d’affaires, factures payées et annulées, filtres et liste des factures numérotées."
+  width={2400}
+  height={1350}
+/>
 
-- Scores de risque patient, alertes d’interactions médicamenteuses, prévisions de sortie
-- Synthèse des notes cliniques par un modèle de langage exécuté en local
-- Cinq rôles : médecin, infirmier, pharmacien, administration, facturation
-- Modèle de données compatible FHIR pour l’interopérabilité
-- Architecture _offline-first_ pensée pour les connexions instables
+<Figure
+  src="/projects/medigest/04-rapports.jpg"
+  alt="Les rapports : courbe des revenus, dépenses et profits, et répartition des ventes entre produits et services."
+  width={2400}
+  height={1350}
+  caption="Dix familles de rapports"
+/>
 
-<Placeholder label="Parcours patient et tableau de bord [À FOURNIR]" ratio="16/9" />
+<Figure
+  src="/projects/medigest/05-pharmacie.jpg"
+  alt="Le catalogue de la pharmacie : recherche, filtres par catégorie et état du stock, liste des produits avec prix et valeur."
+  width={2400}
+  height={1350}
+/>
+
+<Figure
+  src="/projects/medigest/06-assistant-ia.jpg"
+  alt="L’assistant IA : un copilote qui répond aux questions sur les revenus, le stock, les consultations et l’activité du centre."
+  width={2400}
+  height={1350}
+  caption="Plusieurs modèles, bascule automatique"
+/>
+
+<Figure
+  src="/projects/medigest/07-comptabilite.jpg"
+  alt="La comptabilité : codes utilisés pour les écritures automatiques, onglets journal, grand livre, balance et comptes, journal des écritures."
+  width={2400}
+  height={1350}
+/>
+
+Sur cette base, nous avons lancé une refonte complète, conduite lot par lot avec une équipe d’agents IA et deux validations humaines par lot. Un agent audite et un autre planifie. Un troisième implémente, tests d’abord, puis un évaluateur indépendant relance tout et cherche les cas limites. Rien n’est fusionné sans relecture humaine.
+
+Les premiers lots ont traité la sécurité : en-têtes HTTP stricts, réponses d’API jamais mises en cache partagé, permission vérifiée sur chaque route, et effacement des données locales à la déconnexion d’un poste partagé.
+
+<Figure
+  src="/projects/medigest/08-methode-de-refonte.jpg"
+  alt="Schéma en six étapes : audit, plan, validation humaine, implémentation, évaluation par un agent dédié, relecture et fusion."
+  width={2400}
+  height={1350}
+  caption="Deux portes humaines par lot"
+/>
+
+## Le résultat
+
+MediGest est en cours de déploiement dans les centres médicaux de la Police de Douala et de Bafoussam. Le même code peut s’installer dans d’autres centres de la Police.
+
+Le chantier de refonte avance par petites pull requests relues : 85 sont fusionnées, dont 27 lots. La suite est déjà planifiée : la caisse doit tenir une garde entière, jusqu’à 24 heures, sans réseau.
+
+<Figure
+  src="/projects/medigest/09-en-chiffres.jpg"
+  alt="Six chiffres du dépôt : 603 commits, 85 pull requests fusionnées, 172 routes d’API, 40 modèles de données, 48 écrans, 157 fichiers de tests."
+  width={2400}
+  height={1350}
+/>

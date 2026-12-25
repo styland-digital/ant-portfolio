@@ -1,0 +1,98 @@
+export const meta = {
+  title: 'AVANTI',
+  client: 'AVANTI, rice, Cameroon',
+  year: 2026,
+  category: 'development',
+  disciplines: ['web-design', 'content'],
+  services: [
+    'Web development',
+    'Product catalogue',
+    'Recipes and articles',
+    'Multilingual system',
+    'Basic SEO',
+  ],
+  summary:
+    'The website of a rice brand in Cameroon: its varieties (Indian, Chinese, Thai), recipes, articles and a contact form, on desktop and on phones alike.',
+  stack: [
+    'HTML',
+    'CSS',
+    'JavaScript',
+    'jQuery',
+    'Bootstrap 5',
+    'Owl Carousel',
+    'AOS',
+    'REST API client (cache and retries)',
+  ],
+  cover: {
+    src: '/projects/avanti/00-couverture.jpg',
+    alt: 'Against a paddy-green background, the title “AVANTI”, a window with the home page (rice bags and a paddy field) and a phone with the mobile version.',
+  },
+  accent: '#2f6b2f',
+  featured: false,
+  order: 7,
+}
+
+## The challenge
+
+AVANTI sells several rice varieties in Cameroon: Bella Luna, Habiba, Big Joe… It needed a site that presents each rice clearly, makes people want to cook it and reassures them about quality.
+
+The site had to stay light for mobile connections, and be able to receive its products and articles from an API.
+
+<Figure
+  src="/projects/avanti/01-accueil.jpg"
+  alt="The home page: “Bienvenue chez AVANTI”, a carousel with a paddy field and the brand’s rice bags."
+  width={2400}
+  height={1350}
+/>
+
+<Figure
+  src="/projects/avanti/02-produits.jpg"
+  alt="The rice families: Indian, Chinese, Thai, special."
+  width={2400}
+  height={1350}
+/>
+
+## Our approach
+
+A 19-page site in HTML, CSS and JavaScript, with no heavy framework. The home page presents the brand, the rice families and the latest recipes. The catalogue details each product. Recipes and articles can be filtered by theme, and a contact page sits alongside an FAQ and the legal pages.
+
+<Figure
+  src="/projects/avanti/03-catalogue.jpg"
+  alt="The AVANTI product catalogue, with a paddy-field banner."
+  width={2400}
+  height={1350}
+/>
+
+<Figure
+  src="/projects/avanti/04-recettes.jpg"
+  alt="“Des recettes inédites rien que pour vous”: filters by theme and search by ingredient."
+  width={2400}
+  height={1350}
+/>
+
+<Figure
+  src="/projects/avanti/05-articles.jpg"
+  alt="AVANTI’s featured articles."
+  width={2400}
+  height={1350}
+/>
+
+The CSS is split into modules (style, responsive, shop, blog), with design variables. An API client centralises calls, with a cache and retries on failure. The last phase added a multilingual system (37 tagged strings on the home page) and a language switcher.
+
+<Figure
+  src="/projects/avanti/06-mobile.jpg"
+  alt="Four phones: home, catalogue, recipes, articles."
+  width={2400}
+  height={1350}
+/>
+
+## The result
+
+The site was delivered in 115 commits, from 19 to 27 January 2026. A full project analysis, a migration plan and an implementation log come with the code.
+
+<Figure
+  src="/projects/avanti/07-contact.jpg"
+  alt="The contact page, with contact details and the form."
+  width={2400}
+  height={1350}
+/>

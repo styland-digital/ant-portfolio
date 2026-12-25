@@ -1,0 +1,129 @@
+export const meta = {
+  title: 'BIKI TRAVEL',
+  client: 'BIKI TRAVEL (activité de transport d’EH-CIC SARL), Cameroun',
+  year: 2026,
+  category: 'development',
+  disciplines: ['full-stack', 'web-design'],
+  services: [
+    'Cadrage et documentation',
+    'Site public bilingue',
+    'Système de réservation',
+    'Espace de gestion',
+    'Paiement Mobile Money',
+    'Exploitation (Docker, sauvegardes, surveillance)',
+  ],
+  summary:
+    'Un site bilingue pour réserver sa place dans un autocar VIP entre Bafoussam, Douala et Yaoundé, la payer par Mobile Money et recevoir son billet, plus l’espace de gestion de l’agence.',
+  stack: [
+    'Next.js 16',
+    'React 19',
+    'TypeScript',
+    'PostgreSQL 16',
+    'Prisma 7',
+    'Better Auth',
+    'Tailwind CSS',
+    'next-intl',
+    'Notch Pay',
+    'Resend',
+    'Vitest',
+    'Playwright',
+    'axe',
+    'Docker',
+    'Caddy',
+  ],
+  cover: {
+    src: '/projects/biki-travel/00-couverture.jpg',
+    alt: 'Sur fond bleu nuit, la photo d’un autocar BIKI vu de trois quarts, et un téléphone qui affiche un billet BIKI TRAVEL pour Bafoussam vers Yaoundé. À gauche, le titre « BIKI TRAVEL ».',
+  },
+  accent: '#0858af',
+  featured: true,
+  order: 2,
+}
+
+## Le défi
+
+BIKI TRAVEL lance une ligne d’autocars VIP entre Bafoussam et Yaoundé, avec Douala, Limbe et Kribi en ligne de mire. L’agence voulait une vitrine et un vrai système de réservation : trouver un départ, choisir sa place, payer depuis son téléphone et recevoir un billet.
+
+La plupart des voyageurs réservent sur smartphone, parfois en 3G. Le système ne doit donc jamais vendre deux fois la même place, et un paiement n’est valable que lorsqu’il est vérifié auprès du prestataire. Beaucoup de règles commerciales n’étaient pas encore fixées : prix, délais, annulations.
+
+<Figure
+  src="/projects/biki-travel/01-accueil.jpg"
+  alt="La page d’accueil dans un navigateur : « Autocars VIP entre les villes du Cameroun », le formulaire de recherche et la photo d’un car."
+  width={2400}
+  height={1350}
+/>
+
+<Figure
+  src="/projects/biki-travel/02-parcours-mobile.jpg"
+  alt="Quatre téléphones : la recherche, le plan du car avec la place 11 choisie, le récapitulatif et le billet."
+  width={2400}
+  height={1350}
+  caption="Pensé d’abord pour le téléphone"
+/>
+
+## Notre approche
+
+Nous avons d’abord écrit toute la documentation avant la première ligne de code : règles métier, architecture, sécurité, données, tests et plan de livraison. Chaque règle encore ouverte est marquée « proposée » et devient un réglage modifiable dans l’espace de gestion, plutôt qu’une valeur figée dans le code.
+
+Le développement suit cinq phases, livrées par petites pull requests et relues par dix-sept agents spécialisés : architecture, base de données, sécurité, paiement, accessibilité, juridique et d’autres.
+
+Le parcours voyageur est le suivant : recherche, plan du car, places gardées dix minutes, passagers, récapitulatif, puis paiement Mobile Money ou à l’agence. Le billet porte un code à présenter à l’embarquement.
+
+<Figure
+  src="/projects/biki-travel/03-choix-des-places.jpg"
+  alt="Le plan du car, rangée par rangée, avec les places libres, occupées et la place choisie en jaune."
+  width={2400}
+  height={1350}
+  caption="Places gardées dix minutes"
+/>
+
+<Figure
+  src="/projects/biki-travel/04-billet.jpg"
+  alt="Le billet électronique : passager, place, ligne, départ, point d’embarquement, prix payé en ligne et code QR."
+  width={2400}
+  height={1350}
+/>
+
+Le personnel gère les lignes, les plans de sièges, les bus, les horaires, les départs, la vente au guichet, les réservations, les paiements, les rapports et le journal d’audit. La connexion du personnel exige une validation en deux étapes.
+
+<Figure
+  src="/projects/biki-travel/05-espace-de-gestion.jpg"
+  alt="Le tableau de bord de l’agence : départs du jour, alertes de paiement, encaissements par point de vente et par agent."
+  width={2400}
+  height={1350}
+/>
+
+<Figure
+  src="/projects/biki-travel/06-departs-et-passagers.jpg"
+  alt="Deux fenêtres : le détail d’un départ (bus, prix, places prises) et l’éditeur de plan de sièges d’un car de 70 places."
+  width={2400}
+  height={1350}
+/>
+
+<Figure
+  src="/projects/biki-travel/07-rapport-de-ventes.jpg"
+  alt="Le rapport de ventes : filtres par période, ligne, agent et point de vente, indicateurs et export CSV."
+  width={2400}
+  height={1350}
+/>
+
+<Figure
+  src="/projects/biki-travel/08-methode.jpg"
+  alt="Schéma en cinq phases : documentation, réseau et flotte, réservation, paiement en ligne, exploitation."
+  width={2400}
+  height={1350}
+  caption="Relu par dix-sept agents spécialisés"
+/>
+
+## Le résultat
+
+Les cinq phases sont terminées côté code : le site bilingue, la réservation, le paiement en ligne et l’exploitation. Le rapport de mise en production compte 3 145 tests unitaires, 912 tests d’intégration et 282 tests de bout en bout, tous réussis.
+
+Les sauvegardes chiffrées et un test de restauration sont en place. La mise en ligne attend la validation écrite de l’agence et la confirmation du prestataire de paiement.
+
+<Figure
+  src="/projects/biki-travel/09-en-chiffres.jpg"
+  alt="Six chiffres : 552 commits, 84 pull requests, 28 décisions d’architecture, 3 145 tests unitaires, 282 tests de bout en bout, 2 langues."
+  width={2400}
+  height={1350}
+/>

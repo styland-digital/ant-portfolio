@@ -1,32 +1,88 @@
 export const meta = {
   title: 'FinTrack',
-  client: 'Internal project',
-  year: 2025,
+  client: 'Internal project (interface prototype)',
+  year: 2026,
   category: 'development',
-  disciplines: ['saas', 'full-stack', 'product-design'],
-  services: ['Multi-tenant architecture', 'Product design', 'Full-stack engineering'],
-  summary: 'Multi-agency financial SaaS dashboard for real-time transaction monitoring.',
-  stack: ['Next.js', 'TypeScript', 'Node.js', 'PostgreSQL', 'Prisma', 'Recharts', 'WebSockets'],
-  accent: '#c8ff3d',
-  liveUrl: 'https://fintrack-cyan-nine.vercel.app',
-  featured: true,
-  order: 2,
+  disciplines: ['saas', 'product-design'],
+  services: ['Product design', 'Interface design', 'Front-end prototype'],
+  summary:
+    'A dashboard prototype to follow the money moving between agencies: balances, transfers, limits, reconciliations and customers.',
+  stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'shadcn/ui', 'Vitest'],
+  cover: {
+    src: '/projects/fintrack/00-couverture.jpg',
+    alt: 'Against a midnight-blue background, the title “FinTrack”, a window with the dashboard and a phone with the reconciliations.',
+  },
+  accent: '#3b6fe0',
+  featured: false,
+  order: 4,
 }
 
 ## The challenge
 
-Financial agencies track money flows for many clients at once, often across scattered spreadsheets. They needed a single cockpit to monitor transactions, flag anomalies and produce reports, without ever mixing one organisation’s data with another’s.
+A network of money-transfer agencies tracks its flows in notebooks and spreadsheets: each agency’s balance, transfers in progress, sending limits, cash discrepancies. The owner has no overall view, and a discrepancy is often found too late.
+
+The task was to design the tool that brings all of this together, and to test it before writing the backend.
+
+<Figure
+  src="/projects/fintrack/01-tableau-de-bord.jpg"
+  alt="The dashboard: available balance, takings, payouts, reserves, a cash-flow bar chart and sensitive alerts."
+  width={2400}
+  height={1350}
+  caption="Simulated data"
+/>
 
 ## Our approach
 
-We designed a **multi-tenant** architecture where each agency is strictly isolated while sharing the same infrastructure. Isolation works on two levels: row-level security in PostgreSQL, and organisation scoping carried by the JWT at the API layer.
+We designed the complete interface first, with simulated data, to validate the screens and flows before committing to the backend. It has three roles: owner, agency manager and cashier.
 
-## Architecture
+The owner’s dashboard brings together balances, takings, payouts, cash flow and sensitive alerts. It also holds the agencies with their limits, transfers between agencies and their approval cycle, customer operations and their identity documents.
 
-- Real-time transaction updates over WebSockets
-- Role-based access control: owner, admin, analyst, viewer
-- CSV and Excel exports for audit and reporting
-- Responsive interface in Tailwind CSS, charts with Recharts
-- Frontend on Vercel, API and database on Railway
+<Figure
+  src="/projects/fintrack/02-agences.jpg"
+  alt="The list of agencies, with their city, status, limits and balances."
+  width={2400}
+  height={1350}
+/>
 
-<Placeholder label="Dashboard screenshots [TO PROVIDE]" ratio="16/9" />
+<Figure
+  src="/projects/fintrack/03-transferts.jpg"
+  alt="Transfers between agencies: references, routes, initiators, amounts and approval steps."
+  width={2400}
+  height={1350}
+/>
+
+<Figure
+  src="/projects/fintrack/07-cycle-d-un-transfert.jpg"
+  alt="Diagram: a transfer moves from “initiated” to “in approval”, “approved”, “confirmed”, then “completed”. It can be cancelled before confirmation."
+  width={2400}
+  height={1350}
+/>
+
+Reconciliations compare the expected balance with the physical balance, and the gap shows up at once. An audit log and notifications complete the set. Everything also works on a phone.
+
+<Figure
+  src="/projects/fintrack/04-reconciliations.jpg"
+  alt="The reconciliation: expected balance, physical balance and the detected gap."
+  width={2400}
+  height={1350}
+/>
+
+<Figure
+  src="/projects/fintrack/05-clients.jpg"
+  alt="Customers and their identity documents, with their verification status."
+  width={2400}
+  height={1350}
+/>
+
+## The result
+
+Version 0.2.1 has 39 screens, including the whole sign-in flow: two-factor authentication, recovery codes and a security log. Components are tested with Vitest.
+
+The base is ready for the backend: the business context (transfer cycle, limits, daily reconciliation) is already documented in the repository.
+
+<Figure
+  src="/projects/fintrack/06-mobile.jpg"
+  alt="Four phones: sign-in, dashboard, reconciliations, agencies."
+  width={2400}
+  height={1350}
+/>

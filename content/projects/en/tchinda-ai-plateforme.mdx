@@ -1,0 +1,119 @@
+export const meta = {
+  title: 'Tchinda AI, the platform',
+  client: 'Tchinda AI, Douala (a Mana Matrix product)',
+  year: 2026,
+  category: 'development',
+  disciplines: ['ai', 'full-stack', 'product-design'],
+  services: [
+    'Collection and ranking engine',
+    'Application service',
+    'WhatsApp bot',
+    'Web interfaces',
+    'Design system in code',
+    'Tooling for coding agents',
+  ],
+  summary:
+    'The WhatsApp assistant that sends everyone the internships, jobs, scholarships and events that concern them: a Rust engine, a Java service and web interfaces designed for the phone.',
+  stack: [
+    'Rust (gRPC, Redis)',
+    'Java 21',
+    'Spring Boot',
+    'PostgreSQL',
+    'Redis',
+    'WhatsApp gateway (Baileys)',
+    'Next.js 16',
+    'React 19',
+    'Tailwind CSS 4',
+    'shadcn-format component registry',
+    'Docker',
+  ],
+  cover: {
+    src: '/projects/tchinda-ai-plateforme/00-couverture.jpg',
+    alt: 'Against a black background, the title “Tchinda AI”, a window with the dot-field landing page and a phone with the first profile question.',
+  },
+  accent: '#121512',
+  featured: false,
+  order: 6,
+  contact: {
+    whatsapp: '+237 680 709 505',
+  },
+}
+
+## The challenge
+
+Opportunities exist, but they are scattered: WhatsApp groups, Facebook pages, posters, school websites. Tchinda AI gathers them and sends them to the right person, where they already spend their day: WhatsApp.
+
+On the technical side, the platform had to collect and understand announcements of every shape, rank them for each profile and respect Meta’s messaging rules. It also had to give the team and the organisers simple tools to run it all.
+
+<Figure
+  src="/projects/tchinda-ai-plateforme/01-landing.jpg"
+  alt="The landing page: “Toujours en avance sur ce qui compte”, on a field of black dots."
+  width={2400}
+  height={1350}
+/>
+
+<Figure
+  src="/projects/tchinda-ai-plateforme/02-personnalisation.jpg"
+  alt="Three phones: the landing page, “Qu’est-ce qui t’intéresse ?” and “Que voulez-vous publier ?”."
+  width={2400}
+  height={1350}
+/>
+
+## Our approach
+
+The platform is split into independent building blocks:
+
+- a **Rust engine** (`tchinda-core`) collects announcements, extracts the essentials with AI, removes duplicates, then ranks them by distance and date;
+- a **Java service** (`tchinda-client`, Spring Boot) holds profiles, consents, broadcast campaigns and payments, behind the **WhatsApp bot**;
+- on the web, **Next.js interfaces**: the landing page, a five-question profile set-up (opened from a signed link sent by the bot), the organisers’ portal and the team console. They share a **component registry** (`tchinda-ui`): tokens, icons, forms.
+
+<Figure
+  src="/projects/tchinda-ai-plateforme/06-architecture.jpg"
+  alt="Diagram: Rust engine, Java service, WhatsApp bot, Next.js interfaces, component registry."
+  width={2400}
+  height={1350}
+/>
+
+Each interface is first explored as six playable directions, compared on a phone, then settled in a log of 24 written decisions. A shared harness (`tchinda-harnais`) gives every coding agent the same rules and the same checks.
+
+<Figure
+  src="/projects/tchinda-ai-plateforme/03-portail.jpg"
+  alt="The organisers’ portal: publishing an offer (type, audience, where the contact came from)."
+  width={2400}
+  height={1350}
+  caption="Interface direction"
+/>
+
+<Figure
+  src="/projects/tchinda-ai-plateforme/04-console.jpg"
+  alt="The team console: the “À traiter” queue, sorted by severity (offers to moderate, consents, payments, WhatsApp templates)."
+  width={2400}
+  height={1350}
+  caption="Interface direction, demo data"
+/>
+
+<Figure
+  src="/projects/tchinda-ai-plateforme/05-pilotage.jpg"
+  alt="The control room: the status of Tranzak payments and WhatsApp templates, each with its action."
+  width={2400}
+  height={1350}
+  caption="Interface direction"
+/>
+
+<Figure
+  src="/projects/tchinda-ai-plateforme/07-systeme.jpg"
+  alt="The design system in code: colours (black, grey, blue, yellow, red, green) and typography."
+  width={2400}
+  height={1350}
+/>
+
+## The result
+
+8 repositories and 718 commits, from 25 March to 25 December 2026. The landing page, profile set-up and design system are built. The team console and the organisers’ portal are at the stage of validated directions.
+
+<Figure
+  src="/projects/tchinda-ai-plateforme/08-mobile.jpg"
+  alt="Four phones: landing page, profile, team queue, console."
+  width={2400}
+  height={1350}
+/>
