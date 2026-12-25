@@ -4,6 +4,8 @@ import { notFound } from 'next/navigation'
 
 import { CaseHeader } from '@/components/case-study/CaseHeader'
 import { ClientContact } from '@/components/case-study/ClientContact'
+import { ImageViewer } from '@/components/viewer/ImageViewer'
+import { ScreenShield } from '@/components/viewer/ScreenShield'
 import { ProjectCover } from '@/components/work/ProjectCover'
 import { isLocale, locales } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionary'
@@ -12,6 +14,7 @@ import { listProjectSlugs, loadProject, loadProjects } from '@/lib/projects/load
 import { nextProject } from '@/lib/projects/select'
 import { pageMetadata } from '@/lib/seo/metadata'
 import { showPlaceholders } from '@/lib/site'
+import { imageProtectionEnabled } from '@/lib/viewer/protection'
 
 export const dynamicParams = false
 
@@ -55,8 +58,11 @@ export default async function CaseStudyPage({ params }: Props) {
     meta.slug,
   )
 
+  const protect = imageProtectionEnabled()
+
   return (
-    <article>
+    <article data-protected={protect ? '' : undefined}>
+      {protect ? <ScreenShield /> : null}
       <CaseHeader project={meta} dict={dict} />
       <ProjectCover project={meta} priority className="aspect-[16/9] w-full md:aspect-[21/9]" />
       <div className="grid grid-cols-1 gap-12 gutter-x py-20 md:grid-cols-12">
@@ -71,7 +77,9 @@ export default async function CaseStudyPage({ params }: Props) {
           </aside>
         ) : null}
         <div className="prose prose-lg max-w-none prose-invert md:col-span-8 md:col-start-5 prose-headings:font-semibold prose-headings:tracking-tight prose-h2:text-h3 prose-a:text-accent">
-          <Content />
+          <ImageViewer dict={dict.viewer} protect={protect}>
+            <Content />
+          </ImageViewer>
         </div>
       </div>
       {meta.contact ? <ClientContact contact={meta.contact} dict={dict.caseStudy} /> : null}

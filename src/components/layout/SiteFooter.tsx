@@ -3,6 +3,7 @@ import Link from 'next/link'
 import type { Locale } from '@/i18n/config'
 import type { Dictionary } from '@/i18n/dictionary'
 import { localePath, routes } from '@/i18n/routes'
+import { studioProfiles } from '@/lib/site'
 
 type Props = { locale: Locale; dict: Dictionary }
 
@@ -19,7 +20,7 @@ export function SiteFooter({ locale, dict }: Props) {
       <div className="mt-12 grid grid-cols-1 gap-6 label text-muted md:grid-cols-12">
         <p className="md:col-span-4">{dict.footer.tagline}</p>
         <p className="md:col-span-3">{dict.footer.basedIn}</p>
-        <ul className="flex gap-6 md:col-span-3">
+        <ul className="flex flex-wrap gap-x-6 gap-y-2 md:col-span-3">
           <li>
             <Link className="hover:text-paper" href={localePath(locale, routes.work)}>
               {dict.nav.work}
@@ -34,6 +35,12 @@ export function SiteFooter({ locale, dict }: Props) {
             <Link className="hover:text-paper" href={localePath(locale, routes.contact)}>
               {dict.nav.contact}
             </Link>
+          </li>
+          <li>
+            <a className="hover:text-paper" href={studioProfiles.dribbble} rel="me noopener">
+              {dict.footer.dribbble}
+              <span aria-hidden="true"> ↗</span>
+            </a>
           </li>
         </ul>
         <p className="md:col-span-2 md:text-right">

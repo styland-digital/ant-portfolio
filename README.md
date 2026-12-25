@@ -34,6 +34,8 @@ La CI tourne **dans Docker en local** (`ci/Dockerfile`, sans crédits GitHub Act
 
 `NEXT_PUBLIC_SITE_URL`, `RESEND_API_KEY`, `CONTACT_FROM_EMAIL`, `CONTACT_TO_EMAIL`, `NEXT_PUBLIC_CAL_LINK` (voir `.env.example`).
 
+`IMAGE_PROTECTION` (facultatif) : protection des visuels des études de cas, **activée par défaut**. Mettre `off` pour la désactiver (dans `.env.local` en local, dans Vercel en production ; prise en compte au build).
+
 ## Travailler avec Claude Code
 
 Le harnais (agents, skills, hooks) est décrit dans `CLAUDE.md`. Workflows principaux :

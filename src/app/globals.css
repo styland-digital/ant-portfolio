@@ -89,3 +89,25 @@ html.lenis body {
     scroll-behavior: auto !important;
   }
 }
+
+/* Image viewer — docs/design/decisions/0002-image-viewer.md */
+@keyframes viewer-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Image protection (IMAGE_PROTECTION, on by default): deterrent, not DRM. */
+[data-protected] img {
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+html[data-shield] [data-protected] img {
+  filter: blur(28px);
+}
+@media print {
+  [data-protected] img {
+    visibility: hidden;
+  }
+}
