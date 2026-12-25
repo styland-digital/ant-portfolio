@@ -252,11 +252,19 @@
     "tagline": "Studio de création digitale. Design, ingénierie logicielle & communication.",
     "rights": "Tous droits réservés.",
     "basedIn": "Basé à Douala, au service de clients partout dans le monde.",
-    "backToTop": "Haut de page"
+    "backToTop": "Haut de page",
+    "dribbble": "Dribbble"
   },
   "notFound": {
     "title": "Page introuvable",
     "text": "Cette page n’existe pas ou a été déplacée.",
     "back": "Retour à l’accueil"
+  },
+  "viewer": {
+    "label": "Visionneuse d’images",
+    "close": "Fermer",
+    "previous": "Précédente",
+    "next": "Suivante",
+    "counter": "{current} / {total}"
   }
 }
