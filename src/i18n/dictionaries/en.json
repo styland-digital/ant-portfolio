@@ -252,11 +252,19 @@
     "tagline": "Digital creative studio. Design, software engineering & communication.",
     "rights": "All rights reserved.",
     "basedIn": "Based in Douala, working with clients worldwide.",
-    "backToTop": "Back to top"
+    "backToTop": "Back to top",
+    "dribbble": "Dribbble"
   },
   "notFound": {
     "title": "Page not found",
     "text": "This page does not exist or has moved.",
     "back": "Back to home"
+  },
+  "viewer": {
+    "label": "Image viewer",
+    "close": "Close",
+    "previous": "Previous",
+    "next": "Next",
+    "counter": "{current} / {total}"
   }
 }

@@ -1,6 +1,7 @@
 import { defineConfig, devices } from '@playwright/test'
 
-const PORT = 3100
+// Override with E2E_PORT when another local app already uses 3100 (it would be reused silently).
+const PORT = Number(process.env.E2E_PORT ?? 3100)
 const baseURL = `http://localhost:${String(PORT)}`
 
 export default defineConfig({

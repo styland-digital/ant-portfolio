@@ -16,3 +16,6 @@ export function calUrl(): string | undefined {
   const link = process.env.NEXT_PUBLIC_CAL_LINK
   return link ? `https://cal.com/${link.replace(/^\/+/, '')}` : undefined
 }
+
+/** The studio's public profiles (shown in the footer). */
+export const studioProfiles = { dribbble: 'https://dribbble.com/tfal237' } as const
