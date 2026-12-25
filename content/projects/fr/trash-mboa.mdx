@@ -1,32 +1,122 @@
 export const meta = {
   title: 'Trash Mboa',
-  client: 'Projet civique',
-  year: 2024,
+  client: 'Projet interne, mené avec un partenaire, Douala',
+  year: 2026,
   category: 'development',
-  disciplines: ['product-design', 'full-stack', 'mobile'],
-  services: ['Design produit', 'PWA', 'Cartographie'],
+  disciplines: ['full-stack', 'saas'],
+  services: [
+    'Conception produit',
+    'Développement full stack',
+    'Carte en temps réel',
+    'Tests de bout en bout et d’accessibilité',
+    'Déploiement',
+  ],
   summary:
-    'Application civique de signalement des dépôts sauvages et de suivi de la collecte à Douala.',
-  stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Mapbox GL', 'Supabase', 'PWA'],
-  accent: '#3dffa2',
+    'Les habitants signalent un dépôt sauvage, avec une photo et sa position. L’administrateur envoie un collecteur, qui clôt la mission avec une preuve photo. Tout se suit sur une carte en direct.',
+  stack: [
+    'Next.js 16',
+    'React 19',
+    'TypeScript',
+    'Tailwind CSS 4',
+    'shadcn/ui',
+    'Leaflet et OpenStreetMap',
+    'Express 4',
+    'Prisma 6',
+    'MySQL 8',
+    'Socket.IO',
+    'JWT',
+    'Resend',
+    'Playwright',
+    'axe-core',
+    'Vercel',
+    'Railway',
+    'Aiven',
+  ],
+  cover: {
+    src: '/projects/trash-mboa/00-couverture.jpg',
+    alt: 'Sur fond vert sombre, le titre « Trash Mboa », une fenêtre avec la carte sombre des déchets en attente à Douala, et un téléphone avec l’espace du collecteur.',
+  },
+  accent: '#14733a',
+  liveUrl: 'https://trash-mboa.vercel.app',
   featured: false,
   order: 3,
 }
 
 ## Le défi
 
-_Mboa_, c’est « le pays » en argot camerounais. Douala produit plus de 1 500 tonnes de déchets par jour, mais les habitants n’avaient aucun moyen simple de signaler un dépôt sauvage ou de suivre la collecte.
+Au Cameroun, les dépôts sauvages d’ordures se multiplient : un tas de déchets au coin d’une rue, loin de tout bac. La société de collecte sait où sont posés ses bacs, mais elle ne sait pas où les habitants déposent vraiment leurs ordures, et ses tournées ne sont pas optimisées.
+
+Or ce sont souvent les habitudes qui créent les points de dépôt, comme les sentiers qu’on trace dans un parc avant qu’on y construise une allée. Ce constat nous a été apporté par un partenaire, avec qui nous avons conçu et réalisé Trash Mboa : rendre ces dépôts visibles, pour que la collectivité organise la collecte autour d’eux.
+
+Il fallait relier trois acteurs. Le citoyen signale un dépôt depuis son téléphone, avec une photo. Le système l’attribue à un collecteur enregistré, qui va ramasser et le prouve. L’administrateur a une vue d’ensemble, et la preuve que le travail est fait.
+
+<Figure
+  src="/projects/trash-mboa/01-signalement-citoyen.jpg"
+  alt="Le signalement d’un problème : la quatrième étape, avec le récapitulatif (type, description, adresse, coordonnées, photo)."
+  width={2400}
+  height={1350}
+  caption="Quatre étapes guidées"
+/>
 
 ## Notre approche
 
-Une application mobile d’abord, légère, pensée pour les réseaux à faible débit : une **PWA** qui fonctionne hors ligne, compresse les photos et synchronise les signalements dès que la connexion revient.
+Chaque rôle a son propre espace. Le citoyen déclare un déchet ou signale un problème, avec une photo et sa position, en quatre étapes guidées, puis suit le statut. L’administrateur voit les déchets en attente sur une carte opérationnelle mise à jour en direct. Il assigne des missions et des tournées, puis consulte les rapports et le journal d’audit. Le collecteur voit ses collectes sur la carte et clôt chaque mission avec une photo de preuve.
 
-## Points clés
+<Figure
+  src="/projects/trash-mboa/02-carte-operationnelle.jpg"
+  alt="La carte opérationnelle : les points de déchets en attente sur Douala et la liste des signalements critiques."
+  width={2400}
+  height={1350}
+  caption="Mise à jour en direct"
+/>
 
-- Signalements géolocalisés avec photo
-- Carte interactive des dépôts actifs et des zones de collecte
-- Tableau de bord public des indicateurs à l’échelle de la ville
-- Signalement anonyme pour protéger les citoyens
-- Interface en français et en anglais
+<Figure
+  src="/projects/trash-mboa/03-assignation.jpg"
+  alt="La gestion des missions, avec la fenêtre « Assigner un collecteur »."
+  width={2400}
+  height={1350}
+/>
 
-<Placeholder label="Écrans de l’application [À FOURNIR]" ratio="9/16" />
+<Figure
+  src="/projects/trash-mboa/04-preuve-de-collecte.jpg"
+  alt="La clôture d’une mission : le collecteur joint la photo de preuve."
+  width={2400}
+  height={1350}
+/>
+
+<Figure
+  src="/projects/trash-mboa/05-trois-espaces.jpg"
+  alt="Trois téléphones en mode sombre : l’espace du citoyen, celui du collecteur et celui de l’administrateur."
+  width={2400}
+  height={1350}
+/>
+
+Toutes les routes de l’API sont recensées dans un audit de couverture qui relie chaque route à son écran et à ses tests. Chaque bug connu a son test, qui doit passer avant d’être déclaré corrigé. Les tests de bout en bout couvrent l’API, le navigateur et l’iPhone (WebKit), ainsi que l’accessibilité avec axe-core. Un balayage visuel automatique photographie chaque écran en mode clair et sombre, sur ordinateur et sur mobile.
+
+<Figure
+  src="/projects/trash-mboa/06-rapports.jpg"
+  alt="Les rapports : nouveaux utilisateurs, déchets signalés, signalements, taux de résolution, répartitions."
+  width={2400}
+  height={1350}
+/>
+
+<Figure
+  src="/projects/trash-mboa/07-journal-d-audit.jpg"
+  alt="Le journal d’audit : date, utilisateur, action et objet de chaque opération."
+  width={2400}
+  height={1350}
+  caption="Chaque action tracée"
+/>
+
+## Le résultat
+
+Trash Mboa est en ligne : le site sur Vercel, l’API sur Railway et la base MySQL sur Aiven. Le projet a été sélectionné lors d’un forum économique comme projet porteur pour la ville de Douala, une reconnaissance de sa capacité à résoudre un problème précis.
+
+La dernière série de travaux a renforcé l’outil. Les requêtes de la carte et de l’audit sont passées de 63 et 52 ms à 19 et 11 ms sur 60 000 déchets. Les e-mails partent par une file d’envoi. Les positions envoyées par les collecteurs sont validées, et les en-têtes de sécurité sont actifs sur toutes les pages.
+
+<Figure
+  src="/projects/trash-mboa/08-en-chiffres.jpg"
+  alt="Six chiffres : 146 commits, 3 rôles, 53 routes d’API, 30 suites de tests de bout en bout, 10 modèles, 2 thèmes."
+  width={2400}
+  height={1350}
+/>
