@@ -12,9 +12,16 @@ export function showPlaceholders(): boolean {
   return process.env.VERCEL_ENV !== 'production'
 }
 
-export function calUrl(): string | undefined {
-  const link = process.env.NEXT_PUBLIC_CAL_LINK
-  return link ? `https://cal.com/${link.replace(/^\/+/, '')}` : undefined
+/**
+ * Cal.com booking page from NEXT_PUBLIC_CAL_LINK: either the short form (`studio/30min`) or the
+ * full link copied from Cal.com (`https://cal.com/studio/30min`). Read at build time.
+ */
+export function calUrl(link = process.env.NEXT_PUBLIC_CAL_LINK): string | undefined {
+  const path = link
+    ?.trim()
+    .replace(/^(?:https?:\/\/)?(?:www\.)?cal\.com(?=\/|$)/i, '')
+    .replace(/^\/+/, '')
+  return path ? `https://cal.com/${path}` : undefined
 }
 
 /** The studio's public profiles (shown in the footer). */
