@@ -1,0 +1,130 @@
+export const meta = {
+  title: 'BIKI TRAVEL',
+  client: 'BIKI TRAVEL (the transport business of EH-CIC SARL), Cameroon',
+  year: 2026,
+  category: 'development',
+  disciplines: ['full-stack', 'web-design'],
+  services: [
+    'Scoping and documentation',
+    'Bilingual public website',
+    'Booking system',
+    'Back office',
+    'Mobile Money payment',
+    'Operations (Docker, backups, monitoring)',
+  ],
+  summary:
+    'A bilingual website to book a seat on a VIP coach between Bafoussam, Douala and Yaoundé, pay for it with Mobile Money and get a ticket, plus the agency’s back office.',
+  stack: [
+    'Next.js 16',
+    'React 19',
+    'TypeScript',
+    'PostgreSQL 16',
+    'Prisma 7',
+    'Better Auth',
+    'Tailwind CSS',
+    'next-intl',
+    'Notch Pay',
+    'Resend',
+    'Vitest',
+    'Playwright',
+    'axe',
+    'Docker',
+    'Caddy',
+  ],
+  cover: {
+    src: '/projects/biki-travel/00-couverture.jpg',
+    alt: 'Against a midnight-blue background, a three-quarter photo of a BIKI coach and a phone showing a BIKI TRAVEL ticket from Bafoussam to Yaoundé. On the left, the title “BIKI TRAVEL”.',
+  },
+  accent: '#0858af',
+  liveUrl: 'https://biki.ehcic.cm',
+  featured: true,
+  order: 2,
+}
+
+## The challenge
+
+BIKI TRAVEL is launching a VIP coach line between Bafoussam and Yaoundé, with Douala, Limbe and Kribi next in line. The agency wanted a showcase and a real booking system: find a departure, pick a seat, pay from a phone and receive a ticket.
+
+Most travellers book on a smartphone, sometimes over 3G. So the system must never sell the same seat twice, and a payment only counts once it has been verified with the provider. Many business rules were not settled yet: prices, deadlines, cancellations.
+
+<Figure
+  src="/projects/biki-travel/01-accueil.jpg"
+  alt="The home page in a browser: “Autocars VIP entre les villes du Cameroun”, the search form and a photo of a coach."
+  width={2400}
+  height={1350}
+/>
+
+<Figure
+  src="/projects/biki-travel/02-parcours-mobile.jpg"
+  alt="Four phones: the search, the coach seat map with seat 11 selected, the summary and the ticket."
+  width={2400}
+  height={1350}
+  caption="Designed for the phone first"
+/>
+
+## Our approach
+
+We wrote all the documentation before the first line of code: business rules, architecture, security, data, tests and delivery plan. Every rule still open is marked “proposed” and becomes a setting in the back office, rather than a value hard-coded in the software.
+
+Development follows five phases, delivered in small pull requests and reviewed by seventeen specialised agents: architecture, database, security, payment, accessibility, legal and more.
+
+The traveller’s journey goes like this: search, seat map, seats held for ten minutes, passengers, summary, then Mobile Money payment or payment at the agency. The ticket carries a code to show at boarding.
+
+<Figure
+  src="/projects/biki-travel/03-choix-des-places.jpg"
+  alt="The coach seat map, row by row, with free and taken seats and the chosen seat in yellow."
+  width={2400}
+  height={1350}
+  caption="Seats held for ten minutes"
+/>
+
+<Figure
+  src="/projects/biki-travel/04-billet.jpg"
+  alt="The e-ticket: passenger, seat, line, departure, boarding point, price paid online and QR code."
+  width={2400}
+  height={1350}
+/>
+
+Staff manage lines, seat maps, coaches, timetables, departures, counter sales, bookings, payments, reports and the audit log. Staff sign-in requires two-step verification.
+
+<Figure
+  src="/projects/biki-travel/05-espace-de-gestion.jpg"
+  alt="The agency dashboard: today’s departures, payment alerts, takings by point of sale and by agent."
+  width={2400}
+  height={1350}
+/>
+
+<Figure
+  src="/projects/biki-travel/06-departs-et-passagers.jpg"
+  alt="Two windows: the details of a departure (coach, price, seats taken) and the seat-map editor for a 70-seat coach."
+  width={2400}
+  height={1350}
+/>
+
+<Figure
+  src="/projects/biki-travel/07-rapport-de-ventes.jpg"
+  alt="The sales report: filters by period, line, agent and point of sale, key figures and CSV export."
+  width={2400}
+  height={1350}
+/>
+
+<Figure
+  src="/projects/biki-travel/08-methode.jpg"
+  alt="A five-phase diagram: documentation, network and fleet, booking, online payment, operations."
+  width={2400}
+  height={1350}
+  caption="Reviewed by seventeen specialised agents"
+/>
+
+## The result
+
+All five phases are complete on the code side: the bilingual site, booking, online payment and operations. The production-readiness report counts 3,145 unit tests, 912 integration tests and 282 end-to-end tests, all passing.
+
+Encrypted backups and a restore test are in place. Going live is waiting for the agency’s written approval and the payment provider’s confirmation.
+
+<Figure
+  src="/projects/biki-travel/09-en-chiffres.jpg"
+  alt="Six figures: 552 commits, 84 pull requests, 28 architecture decisions, 3,145 unit tests, 282 end-to-end tests, 2 languages."
+  width={2400}
+  height={1350}
+/>

@@ -1,0 +1,119 @@
+export const meta = {
+  title: 'Tchinda AI, la plateforme',
+  client: 'Tchinda AI, Douala (produit Mana Matrix)',
+  year: 2026,
+  category: 'development',
+  disciplines: ['ai', 'full-stack', 'product-design'],
+  services: [
+    'Moteur de collecte et de classement',
+    'Service applicatif',
+    'Bot WhatsApp',
+    'Interfaces web',
+    'Système de design en code',
+    'Outillage des agents',
+  ],
+  summary:
+    'L’assistant WhatsApp qui envoie à chacun les stages, emplois, bourses et événements qui le concernent : un moteur en Rust, un service Java et des interfaces web pensées pour le téléphone.',
+  stack: [
+    'Rust (gRPC, Redis)',
+    'Java 21',
+    'Spring Boot',
+    'PostgreSQL',
+    'Redis',
+    'Passerelle WhatsApp (Baileys)',
+    'Next.js 16',
+    'React 19',
+    'Tailwind CSS 4',
+    'Registre de composants au format shadcn',
+    'Docker',
+  ],
+  cover: {
+    src: '/projects/tchinda-ai-plateforme/00-couverture.jpg',
+    alt: 'Sur fond noir, le titre « Tchinda AI », une fenêtre avec la landing en champ de points et un téléphone avec la première question du profil.',
+  },
+  accent: '#121512',
+  featured: false,
+  order: 6,
+  contact: {
+    whatsapp: '+237 680 709 505',
+  },
+}
+
+## Le défi
+
+Les opportunités existent, mais elles sont éparpillées : groupes WhatsApp, pages Facebook, affiches, sites d’écoles. Tchinda AI les rassemble et les envoie à la bonne personne, là où elle passe déjà sa journée : WhatsApp.
+
+Côté technique, il fallait collecter et comprendre des annonces de toutes formes, les classer pour chaque profil et respecter les règles de Meta sur les envois. Il fallait aussi donner à l’équipe et aux organisateurs des outils simples pour piloter le tout.
+
+<Figure
+  src="/projects/tchinda-ai-plateforme/01-landing.jpg"
+  alt="La landing : « Toujours en avance sur ce qui compte », sur un champ de points noirs."
+  width={2400}
+  height={1350}
+/>
+
+<Figure
+  src="/projects/tchinda-ai-plateforme/02-personnalisation.jpg"
+  alt="Trois téléphones : la landing, « Qu’est-ce qui t’intéresse ? », « Que voulez-vous publier ? »."
+  width={2400}
+  height={1350}
+/>
+
+## Notre approche
+
+La plateforme est découpée en briques indépendantes :
+
+- un **moteur en Rust** (`tchinda-core`) collecte les annonces, en extrait l’essentiel avec l’IA, les dédoublonne, puis les classe selon la distance et la date ;
+- un **service Java** (`tchinda-client`, Spring Boot) tient les profils, les accords, les campagnes de diffusion et les paiements, derrière le **bot WhatsApp** ;
+- côté web, des **interfaces Next.js** : la landing, la personnalisation du profil en cinq questions (ouverte par un lien signé envoyé par le bot), le portail des organisateurs et la console de l’équipe. Elles partagent un **registre de composants** (`tchinda-ui`) : jetons, icônes, formulaires.
+
+<Figure
+  src="/projects/tchinda-ai-plateforme/06-architecture.jpg"
+  alt="Schéma : moteur Rust, service Java, bot WhatsApp, interfaces Next.js, registre de composants."
+  width={2400}
+  height={1350}
+/>
+
+Chaque interface est d’abord explorée en six pistes jouables, comparées sur téléphone, puis tranchée dans un registre de 24 décisions écrites. Un harnais commun (`tchinda-harnais`) donne à tous les agents de code les mêmes règles et les mêmes contrôles.
+
+<Figure
+  src="/projects/tchinda-ai-plateforme/03-portail.jpg"
+  alt="Le portail des organisateurs : publier une offre (type, public, origine du contact)."
+  width={2400}
+  height={1350}
+  caption="Piste d’interface"
+/>
+
+<Figure
+  src="/projects/tchinda-ai-plateforme/04-console.jpg"
+  alt="La console de l’équipe : la file « À traiter », triée par gravité (offres à modérer, accords, paiements, modèles WhatsApp)."
+  width={2400}
+  height={1350}
+  caption="Piste d’interface, données de démonstration"
+/>
+
+<Figure
+  src="/projects/tchinda-ai-plateforme/05-pilotage.jpg"
+  alt="Le pilotage : l’état des paiements Tranzak et des modèles WhatsApp, chacun avec son action."
+  width={2400}
+  height={1350}
+  caption="Piste d’interface"
+/>
+
+<Figure
+  src="/projects/tchinda-ai-plateforme/07-systeme.jpg"
+  alt="Le système de design en code : couleurs (noir, gris, bleu, jaune, rouge, vert) et typographie."
+  width={2400}
+  height={1350}
+/>
+
+## Le résultat
+
+8 dépôts et 718 commits, du 25 mars au 25 décembre 2026. La landing, la personnalisation et le système de design sont construits. La console de l’équipe et le portail des organisateurs sont au stade des pistes validées.
+
+<Figure
+  src="/projects/tchinda-ai-plateforme/08-mobile.jpg"
+  alt="Quatre téléphones : landing, profil, file de l’équipe, console."
+  width={2400}
+  height={1350}
+/>

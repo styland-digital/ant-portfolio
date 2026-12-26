@@ -1,32 +1,124 @@
 export const meta = {
-  title: 'Medigest',
-  client: 'Internal project',
-  year: 2025,
+  title: 'MediGest',
+  client: 'Police Medical Centre (Douala and Bafoussam)',
+  year: 2026,
   category: 'development',
-  disciplines: ['saas', 'ai', 'full-stack'],
-  services: ['Product design', 'Full-stack engineering', 'AI integration'],
-  summary: 'Hospital management platform with an AI-powered decision-support dashboard.',
-  stack: ['Next.js', 'TypeScript', 'Node.js', 'PostgreSQL', 'Prisma', 'OCR', 'LLM'],
-  accent: '#7ad7ff',
-  liveUrl: 'https://medigest-eta.vercel.app',
+  disciplines: ['full-stack', 'saas', 'ai'],
+  services: [
+    'Product design',
+    'Full-stack development',
+    'Installable app (PWA)',
+    'AI integration',
+    'Deployment',
+  ],
+  summary:
+    'Patient records, waiting room, pharmacy, cash desks, invoicing and accounting: one tool to run a medical centre day and night, even when the network drops.',
+  stack: [
+    'Next.js 16',
+    'React 19',
+    'TypeScript',
+    'Prisma 7',
+    'MariaDB',
+    'Tailwind CSS 4',
+    'shadcn/ui',
+    'Zustand',
+    'Serwist (PWA)',
+    'SSE',
+  ],
+  cover: {
+    src: '/projects/medigest/00-couverture.jpg',
+    alt: 'A MacBook and an iPad on a glass table against a midnight-blue background, showing the MediGest dashboard and patient list. On the left, the title “MediGest” and the line “La gestion hospitalière du Centre Médical de la Police”.',
+  },
+  accent: '#1d4ed8',
   featured: true,
-  order: 4,
+  order: 1,
+  contact: { phones: ['+237 656 631 584'] },
 }
 
 ## The challenge
 
-In many hospitals across francophone Africa, patient records are still on paper. Medigest had to digitise records, appointments, pharmacy and billing, while absorbing years of scanned or photographed archives.
+The Police Medical Centre in Douala runs day and night. Reception, cash desks, pharmacy and accounting share workstations, on an unstable network and power supply.
+
+It needed a single tool for the whole journey, from a patient’s arrival to closing the books. The tool had to stay reliable when a request is cut off mid-way, and leave nothing readable from one session to the next. It also had to be installable in other centres, each with its own database, online or on a local server.
+
+<Figure
+  src="/projects/medigest/01-tableau-de-bord.jpg"
+  alt="The dashboard in a browser window: open cash desks and key figures (users, products, invoices, revenue)."
+  width={2400}
+  height={1350}
+  caption="Dashboard"
+/>
+
+<Figure
+  src="/projects/medigest/02-salle-d-attente.jpg"
+  alt="Today’s waiting room: “waiting”, “in consultation” and “done” counters, then patient cards sorted by status and priority."
+  width={2400}
+  height={1350}
+  caption="Updated in real time"
+/>
 
 ## Our approach
 
-An **OCR** pipeline ingests historical documents and normalises them into the database. An analytics layer then feeds a decision-support dashboard for doctors and administrators.
+MediGest covers the whole journey: patient records and dependants, a real-time waiting room, services and care kits, a pharmacy with stock-taking, multiple cash desks and shifts, invoicing, insurance, expenses, budgets and accounting (journal, general ledger, trial balance). Six roles, from developer to read-only visitor, define who sees and does what. Screens update live, and the app installs like a native app on computers and phones.
 
-## Highlights
+<Figure
+  src="/projects/medigest/03-facturation.jpg"
+  alt="Invoice management: revenue, paid and cancelled invoices, filters and the list of numbered invoices."
+  width={2400}
+  height={1350}
+/>
 
-- Patient risk scores, drug-interaction alerts, discharge predictions
-- Clinical-note summaries by a locally hosted language model
-- Five roles: doctor, nurse, pharmacist, administration, billing
-- FHIR-compatible data model for interoperability
-- Offline-first architecture built for unstable connections
+<Figure
+  src="/projects/medigest/04-rapports.jpg"
+  alt="Reports: a revenue, expenses and profit curve, and the split of sales between products and services."
+  width={2400}
+  height={1350}
+  caption="Ten families of reports"
+/>
 
-<Placeholder label="Patient journey and dashboard [TO PROVIDE]" ratio="16/9" />
+<Figure
+  src="/projects/medigest/05-pharmacie.jpg"
+  alt="The pharmacy catalogue: search, filters by category and stock status, and the product list with prices and value."
+  width={2400}
+  height={1350}
+/>
+
+<Figure
+  src="/projects/medigest/06-assistant-ia.jpg"
+  alt="The AI assistant: a copilot that answers questions about revenue, stock, consultations and the centre’s activity."
+  width={2400}
+  height={1350}
+  caption="Several models, automatic fallback"
+/>
+
+<Figure
+  src="/projects/medigest/07-comptabilite.jpg"
+  alt="Accounting: codes used for automatic entries, journal, general ledger, trial balance and accounts tabs, and the journal of entries."
+  width={2400}
+  height={1350}
+/>
+
+On this base, we started a complete overhaul, run batch by batch with a team of AI agents and two human approvals per batch. One agent audits and another plans. A third implements, tests first, then an independent evaluator reruns everything and hunts for edge cases. Nothing is merged without human review.
+
+The first batches dealt with security: strict HTTP headers, API responses never stored in a shared cache, permissions checked on every route, and local data wiped when a shared workstation logs out.
+
+<Figure
+  src="/projects/medigest/08-methode-de-refonte.jpg"
+  alt="A six-step diagram: audit, plan, human approval, implementation, evaluation by a dedicated agent, review and merge."
+  width={2400}
+  height={1350}
+  caption="Two human gates per batch"
+/>
+
+## The result
+
+MediGest is being rolled out in the Police medical centres of Douala and Bafoussam. The same code can be installed in other Police centres.
+
+The overhaul moves forward in small, reviewed pull requests: 85 are merged, 27 of them batches. The next step is already planned: the cash desk must hold a full shift, up to 24 hours, without a network.
+
+<Figure
+  src="/projects/medigest/09-en-chiffres.jpg"
+  alt="Six figures from the repository: 603 commits, 85 merged pull requests, 172 API routes, 40 data models, 48 screens, 157 test files."
+  width={2400}
+  height={1350}
+/>

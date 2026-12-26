@@ -1,36 +1,114 @@
 export const meta = {
   title: 'Vectra',
-  client: 'Internal project',
-  year: 2025,
+  client: 'Internal project, in development',
+  year: 2026,
   category: 'development',
   disciplines: ['ai', 'saas', 'full-stack'],
-  services: ['AI agent architecture', 'Back-end engineering', 'SaaS interface'],
-  summary: 'AI agent platform automating B2B sales prospecting, from lead to booked meeting.',
-  stack: ['Python', 'FastAPI', 'CrewAI', 'Celery', 'Redis', 'PostgreSQL', 'Next.js', 'Docker'],
-  accent: '#ff6b3d',
+  services: ['AI agent architecture', 'Backend', 'SaaS interface'],
+  summary:
+    'A platform where AI agents find prospects, score them with the BANT method and draft the emails. An operator approves every message before it goes out.',
+  stack: [
+    'Python 3.11',
+    'FastAPI',
+    'SQLAlchemy',
+    'Alembic',
+    'CrewAI',
+    'Celery',
+    'Redis',
+    'PostgreSQL',
+    'Claude (Haiku) or Ollama',
+    'Resend',
+    'Stripe',
+    'Calendly',
+    'Next.js 14',
+    'React 18',
+    'Tailwind CSS',
+    'Docker',
+  ],
+  cover: {
+    src: '/projects/vectra/00-couverture.jpg',
+    alt: 'Against a midnight-blue background, the title “Vectra”, a window with the campaign dashboard and a phone with the list of prospects.',
+  },
+  accent: '#3a54e8',
   repoUrl: 'https://github.com/styland-digital/vectra',
   featured: false,
-  order: 7,
+  order: 5,
 }
 
 ## The challenge
 
-B2B prospecting eats hours of research, qualification and follow-up. The goal: hand that pipeline to a team of AI agents that is reliable, auditable and able to run continuously.
+B2B prospecting takes hours of repetitive work: finding the right companies, judging whether a contact is worth it, writing a personalised email, following up, booking a meeting.
+
+The goal was to hand this work to AI agents without losing control of what goes out in the company’s name.
+
+<Figure
+  src="/projects/vectra/01-tableau-de-bord.jpg"
+  alt="The dashboard: active campaigns, qualified prospects, emails sent, agent success rate, growth analytics."
+  width={2400}
+  height={1350}
+  caption="Fictitious data"
+/>
 
 ## Our approach
 
-Three specialised agents hand work to each other:
+Four agents hand over to one another:
 
-1. **Prospector**: sources leads.
-2. **BANT qualifier**: scores budget, authority, need and timeline from 0 to 100, with automatic routing.
-3. **Scheduler**: writes personalised emails and books meetings.
+- the **prospector** finds and enriches contacts;
+- the **BANT qualification** agent scores each one from 0 to 100 on budget, authority, need and timing;
+- the **intent** agent sorts replies: interested, later, price or timing objection, refusal;
+- the **scheduler** proposes and books the meeting.
 
-Orchestration runs on CrewAI with explicit hand-off points. Celery runs long jobs in a queue so the API is never blocked.
+Between drafting and sending, every email waits for an operator’s approval.
 
-## Highlights
+<Figure
+  src="/projects/vectra/05-pipeline-d-agents.jpg"
+  alt="Diagram: prospector, BANT qualification, human approval, intent, scheduler."
+  width={2400}
+  height={1350}
+/>
 
-- Multi-tenant SaaS with strict per-organisation data isolation
-- Audit log of every agent action
-- Rate limiting on every external API call
+<Figure
+  src="/projects/vectra/02-campagne.jpg"
+  alt="A campaign in detail: pipeline by stage and qualification rate."
+  width={2400}
+  height={1350}
+/>
 
-<Placeholder label="Agent pipeline diagram [TO PROVIDE]" ratio="16/9" />
+<Figure
+  src="/projects/vectra/03-prospects.jpg"
+  alt="The list of prospects, with the BANT score as a coloured bar, the status and the detected intent."
+  width={2400}
+  height={1350}
+  caption="Scored from 0 to 100"
+/>
+
+<Figure
+  src="/projects/vectra/04-validation-des-emails.jpg"
+  alt="The email queue: recipient, subject, status (pending, approved, sent)."
+  width={2400}
+  height={1350}
+  caption="Nothing goes out unapproved"
+/>
+
+Orchestration relies on CrewAI and a state machine per campaign. Long-running jobs go through Celery and Redis, so the API always responds. The default model is Claude Haiku, fast and cheap, with Ollama as a local option.
+
+The interface brings everything together in a multi-role organisation: dashboard, campaigns, prospects, email queue, meetings, analytics, settings and subscription.
+
+<Figure
+  src="/projects/vectra/06-mobile.jpg"
+  alt="Four phones: dashboard, campaigns, prospects, emails."
+  width={2400}
+  height={1350}
+/>
+
+## The result
+
+The full pipeline works end to end: a campaign goes from active to completed, with emails drafted by Claude. The API has 62 routes, covered by 43 backend test files. The project is still in development.
+
+<Figure
+  src="/projects/vectra/07-offres.jpg"
+  alt="The pricing page: Starter, Growth and Scale."
+  width={2400}
+  height={1350}
+  caption="The prototype’s plans"
+/>

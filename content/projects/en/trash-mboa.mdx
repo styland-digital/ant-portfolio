@@ -1,31 +1,122 @@
 export const meta = {
   title: 'Trash Mboa',
-  client: 'Civic project',
-  year: 2024,
+  client: 'Internal project, built with a partner, Douala',
+  year: 2026,
   category: 'development',
-  disciplines: ['product-design', 'full-stack', 'mobile'],
-  services: ['Product design', 'PWA', 'Mapping'],
-  summary: 'Civic-tech app to report illegal dumping and track waste collection in Douala.',
-  stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Mapbox GL', 'Supabase', 'PWA'],
-  accent: '#3dffa2',
+  disciplines: ['full-stack', 'saas'],
+  services: [
+    'Product design',
+    'Full-stack development',
+    'Real-time map',
+    'End-to-end and accessibility testing',
+    'Deployment',
+  ],
+  summary:
+    'Residents report an illegal dump with a photo and its location. The administrator sends a collector, who closes the mission with photo proof. Everything is tracked on a live map.',
+  stack: [
+    'Next.js 16',
+    'React 19',
+    'TypeScript',
+    'Tailwind CSS 4',
+    'shadcn/ui',
+    'Leaflet and OpenStreetMap',
+    'Express 4',
+    'Prisma 6',
+    'MySQL 8',
+    'Socket.IO',
+    'JWT',
+    'Resend',
+    'Playwright',
+    'axe-core',
+    'Vercel',
+    'Railway',
+    'Aiven',
+  ],
+  cover: {
+    src: '/projects/trash-mboa/00-couverture.jpg',
+    alt: 'Against a dark green background, the title “Trash Mboa”, a window with the dark map of waste awaiting collection in Douala, and a phone with the collector’s space.',
+  },
+  accent: '#14733a',
+  liveUrl: 'https://trash-mboa.vercel.app',
   featured: false,
-  order: 10,
+  order: 3,
 }
 
 ## The challenge
 
-_Mboa_ means “home country” in Cameroonian slang. Douala produces over 1,500 tonnes of waste a day, yet residents had no simple way to report illegal dumping or track collection.
+In Cameroon, illegal rubbish dumps are spreading: a pile of waste on a street corner, far from any bin. The collection company knows where its bins are, but not where residents actually leave their rubbish, and its rounds are not optimised.
+
+Yet it is often habits that create dumping spots, like the paths people tread across a park before anyone lays a walkway. A partner brought this observation to us, and together we designed and built Trash Mboa: making these dumps visible, so that the city can organise collection around them.
+
+Three players had to be connected. Residents report a dump from their phone, with a photo. The system assigns it to a registered collector, who picks it up and proves it. The administrator gets the overall picture, and proof that the work is done.
+
+<Figure
+  src="/projects/trash-mboa/01-signalement-citoyen.jpg"
+  alt="Reporting a problem: the fourth step, with the summary (type, description, address, coordinates, photo)."
+  width={2400}
+  height={1350}
+  caption="Four guided steps"
+/>
 
 ## Our approach
 
-A lightweight, mobile-first app built for low-bandwidth networks: a **PWA** that works offline, compresses photos and syncs reports as soon as the connection returns.
+Each role has its own space. Residents declare waste or report a problem, with a photo and its location, in four guided steps, then follow its status. The administrator sees waste awaiting collection on a live operations map. They assign missions and rounds, then check reports and the audit log. Collectors see their pickups on the map and close each mission with a photo as proof.
 
-## Highlights
+<Figure
+  src="/projects/trash-mboa/02-carte-operationnelle.jpg"
+  alt="The operations map: waste awaiting collection across Douala and the list of critical reports."
+  width={2400}
+  height={1350}
+  caption="Updated live"
+/>
 
-- Geolocated reports with photos
-- Interactive map of active dump sites and collection zones
-- Public city-wide metrics dashboard
-- Anonymous reporting to protect citizens
-- French and English interface
+<Figure
+  src="/projects/trash-mboa/03-assignation.jpg"
+  alt="Mission management, with the “Assigner un collecteur” window."
+  width={2400}
+  height={1350}
+/>
 
-<Placeholder label="App screens [TO PROVIDE]" ratio="9/16" />
+<Figure
+  src="/projects/trash-mboa/04-preuve-de-collecte.jpg"
+  alt="Closing a mission: the collector attaches the photo proof."
+  width={2400}
+  height={1350}
+/>
+
+<Figure
+  src="/projects/trash-mboa/05-trois-espaces.jpg"
+  alt="Three phones in dark mode: the resident’s, the collector’s and the administrator’s spaces."
+  width={2400}
+  height={1350}
+/>
+
+Every API route is listed in a coverage audit that links each route to its screen and its tests. Every known bug has its own test, which must pass before the bug is declared fixed. End-to-end tests cover the API, the browser and the iPhone (WebKit), plus accessibility with axe-core. An automatic visual sweep captures every screen in light and dark mode, on desktop and mobile.
+
+<Figure
+  src="/projects/trash-mboa/06-rapports.jpg"
+  alt="Reports: new users, waste reported, reports, resolution rate, breakdowns."
+  width={2400}
+  height={1350}
+/>
+
+<Figure
+  src="/projects/trash-mboa/07-journal-d-audit.jpg"
+  alt="The audit log: date, user, action and object of every operation."
+  width={2400}
+  height={1350}
+  caption="Every action traced"
+/>
+
+## The result
+
+Trash Mboa is live: the site on Vercel, the API on Railway and the MySQL database on Aiven. At an economic forum, the project was selected as a flagship project for the city of Douala, a recognition of its ability to solve a precise problem.
+
+The latest round of work made the tool sturdier. Map and audit queries dropped from 63 and 52 ms to 19 and 11 ms on 60,000 waste records. Emails go out through a sending queue. Positions sent by collectors are validated, and security headers are active on every page.
+
+<Figure
+  src="/projects/trash-mboa/08-en-chiffres.jpg"
+  alt="Six figures: 146 commits, 3 roles, 53 API routes, 30 end-to-end test suites, 10 models, 2 themes."
+  width={2400}
+  height={1350}
+/>

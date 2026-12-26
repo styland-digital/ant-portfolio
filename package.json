@@ -29,7 +29,8 @@
     "design:research": "node scripts/design-research/capture.mjs",
     "prepare": "node scripts/quality/install-hooks.mjs",
     "ci:docker": "node scripts/ci/docker-ci.mjs",
-    "ci:docker:report": "node scripts/ci/docker-ci.mjs --report"
+    "ci:docker:report": "node scripts/ci/docker-ci.mjs --report",
+    "ci:docker:clean": "node scripts/ci/docker-clean.mjs"
   },
   "dependencies": {
     "@formatjs/intl-localematcher": "^0.10.4",

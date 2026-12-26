@@ -1,0 +1,98 @@
+export const meta = {
+  title: 'AVANTI',
+  client: 'AVANTI, riz, Cameroun',
+  year: 2026,
+  category: 'development',
+  disciplines: ['web-design', 'content'],
+  services: [
+    'Intégration web',
+    'Catalogue produits',
+    'Recettes et articles',
+    'Système multilingue',
+    'Référencement de base',
+  ],
+  summary:
+    'Le site d’une marque de riz au Cameroun : les variétés (indien, chinois, thaïlandais), des recettes, des articles et un formulaire de contact, sur ordinateur comme sur téléphone.',
+  stack: [
+    'HTML',
+    'CSS',
+    'JavaScript',
+    'jQuery',
+    'Bootstrap 5',
+    'Owl Carousel',
+    'AOS',
+    'Client d’API REST (cache et nouvelles tentatives)',
+  ],
+  cover: {
+    src: '/projects/avanti/00-couverture.jpg',
+    alt: 'Sur fond vert rizière, le titre « AVANTI », une fenêtre avec l’accueil (sacs de riz et rizière) et un téléphone avec la version mobile.',
+  },
+  accent: '#2f6b2f',
+  featured: false,
+  order: 7,
+}
+
+## Le défi
+
+AVANTI vend plusieurs variétés de riz au Cameroun : Bella Luna, Habiba, Big Joe… Il lui fallait un site qui présente chaque riz clairement, donne envie de le cuisiner et rassure sur la qualité.
+
+Le site devait rester léger pour les connexions mobiles, et pouvoir recevoir ses produits et ses articles depuis une API.
+
+<Figure
+  src="/projects/avanti/01-accueil.jpg"
+  alt="L’accueil : « Bienvenue chez AVANTI », un carrousel avec une rizière et les sacs de la marque."
+  width={2400}
+  height={1350}
+/>
+
+<Figure
+  src="/projects/avanti/02-produits.jpg"
+  alt="Les familles de riz : indien, chinois, thaïlandais, spécial."
+  width={2400}
+  height={1350}
+/>
+
+## Notre approche
+
+Un site de 19 pages en HTML, CSS et JavaScript, sans framework lourd. L’accueil présente la marque, les familles de riz et les nouvelles recettes. Le catalogue détaille chaque produit. Les recettes et les articles sont filtrables par thème, et une page de contact accompagne une FAQ et les pages légales.
+
+<Figure
+  src="/projects/avanti/03-catalogue.jpg"
+  alt="Le catalogue des produits AVANTI, avec un bandeau rizière."
+  width={2400}
+  height={1350}
+/>
+
+<Figure
+  src="/projects/avanti/04-recettes.jpg"
+  alt="« Des recettes inédites rien que pour vous » : filtres par thème et recherche par ingrédient."
+  width={2400}
+  height={1350}
+/>
+
+<Figure
+  src="/projects/avanti/05-articles.jpg"
+  alt="Les articles d’AVANTI, à la une."
+  width={2400}
+  height={1350}
+/>
+
+Le CSS est découpé en modules (style, responsive, boutique, blog), avec des variables de design. Un client d’API centralise les appels, avec un cache et de nouvelles tentatives en cas d’échec. La dernière phase a ajouté un système multilingue (37 textes balisés sur l’accueil) et un sélecteur de langue.
+
+<Figure
+  src="/projects/avanti/06-mobile.jpg"
+  alt="Quatre téléphones : accueil, catalogue, recettes, articles."
+  width={2400}
+  height={1350}
+/>
+
+## Le résultat
+
+Le site est livré en 115 commits, du 19 au 27 janvier 2026. Une analyse complète du projet, un plan de migration et un journal d’implémentation accompagnent le code.
+
+<Figure
+  src="/projects/avanti/07-contact.jpg"
+  alt="La page de contact, avec les coordonnées et le formulaire."
+  width={2400}
+  height={1350}
+/>

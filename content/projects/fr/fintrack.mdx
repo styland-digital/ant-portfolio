@@ -1,33 +1,89 @@
 export const meta = {
   title: 'FinTrack',
-  client: 'Projet interne',
-  year: 2025,
+  client: 'Projet interne (prototype d’interface)',
+  year: 2026,
   category: 'development',
-  disciplines: ['saas', 'full-stack', 'product-design'],
-  services: ['Architecture multi-tenant', 'Design produit', 'Développement full stack'],
+  disciplines: ['saas', 'product-design'],
+  services: ['Conception produit', 'Design d’interface', 'Prototype front-end'],
   summary:
-    'Tableau de bord financier SaaS multi-agences pour suivre les transactions en temps réel.',
-  stack: ['Next.js', 'TypeScript', 'Node.js', 'PostgreSQL', 'Prisma', 'Recharts', 'WebSockets'],
-  accent: '#c8ff3d',
+    'Un prototype de tableau de bord pour suivre l’argent qui circule entre agences : soldes, transferts, plafonds, réconciliations et clients.',
+  stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'shadcn/ui', 'Vitest'],
+  cover: {
+    src: '/projects/fintrack/00-couverture.jpg',
+    alt: 'Sur fond bleu nuit, le titre « FinTrack », une fenêtre avec le tableau de bord et un téléphone avec les réconciliations.',
+  },
+  accent: '#3b6fe0',
   liveUrl: 'https://fintrack-cyan-nine.vercel.app',
-  featured: true,
-  order: 2,
+  featured: false,
+  order: 4,
 }
 
 ## Le défi
 
-Les agences financières suivent les flux de plusieurs clients à la fois, souvent dans des tableurs dispersés. Il leur fallait un poste de pilotage unique : suivre les transactions, repérer les anomalies et produire des rapports, sans jamais mélanger les données d’une organisation avec celles d’une autre.
+Un réseau d’agences de transfert d’argent suit ses flux dans des cahiers et des tableurs : solde de chaque agence, transferts en cours, plafonds d’envoi, écarts de caisse. Le propriétaire n’a aucune vue d’ensemble, et un écart se découvre souvent trop tard.
+
+Il fallait dessiner l’outil qui rassemble tout cela, et le tester avant d’écrire le backend.
+
+<Figure
+  src="/projects/fintrack/01-tableau-de-bord.jpg"
+  alt="Le tableau de bord : solde disponible, encaissements, décaissements, réserves, histogramme du flux de trésorerie, alertes sensibles."
+  width={2400}
+  height={1350}
+  caption="Données simulées"
+/>
 
 ## Notre approche
 
-Nous avons conçu une architecture **multi-tenant** où chaque agence est strictement isolée tout en partageant la même infrastructure. L’isolation repose sur deux niveaux : la sécurité au niveau des lignes (row-level security) dans PostgreSQL et un cloisonnement par organisation porté par le JWT côté API.
+Nous avons conçu l’interface complète d’abord, avec des données simulées, pour valider les écrans et les parcours avant d’engager le backend. Elle compte trois rôles : propriétaire, chef d’agence et caissier.
 
-## Architecture
+Le tableau de bord du propriétaire réunit les soldes, les encaissements, les décaissements, le flux de trésorerie et les alertes sensibles. On y trouve aussi les agences avec leurs plafonds, les transferts entre agences et leur cycle de validation, les opérations des clients et leurs pièces d’identité.
 
-- Mises à jour des transactions en temps réel via WebSockets
-- Contrôle d’accès par rôles : propriétaire, administrateur, analyste, lecteur
-- Exports CSV et Excel pour l’audit et le reporting
-- Interface responsive en Tailwind CSS, graphiques Recharts
-- Front sur Vercel, API et base de données sur Railway
+<Figure
+  src="/projects/fintrack/02-agences.jpg"
+  alt="La liste des agences, avec leur ville, leur statut, leurs plafonds et leurs soldes."
+  width={2400}
+  height={1350}
+/>
 
-<Placeholder label="Captures d’écran du tableau de bord [À FOURNIR]" ratio="16/9" />
+<Figure
+  src="/projects/fintrack/03-transferts.jpg"
+  alt="Les transferts entre agences : références, trajets, ordonnateurs, montants et étapes de validation."
+  width={2400}
+  height={1350}
+/>
+
+<Figure
+  src="/projects/fintrack/07-cycle-d-un-transfert.jpg"
+  alt="Schéma : un transfert passe d’« initié » à « en validation », « validé », « confirmé », puis « terminé ». Il peut être annulé avant la confirmation."
+  width={2400}
+  height={1350}
+/>
+
+Les réconciliations comparent le solde théorique au solde physique, et l’écart s’affiche aussitôt. Un journal d’audit et des notifications complètent l’ensemble. Tout fonctionne aussi sur téléphone.
+
+<Figure
+  src="/projects/fintrack/04-reconciliations.jpg"
+  alt="La réconciliation : solde théorique, solde physique et écart détecté."
+  width={2400}
+  height={1350}
+/>
+
+<Figure
+  src="/projects/fintrack/05-clients.jpg"
+  alt="Les clients et leurs pièces d’identité, avec le statut de vérification."
+  width={2400}
+  height={1350}
+/>
+
+## Le résultat
+
+La version 0.2.1 compte 39 écrans, dont tout le parcours de connexion : double authentification, codes de secours, journal de sécurité. Les composants sont testés avec Vitest.
+
+La base est prête à recevoir le backend : le contexte fonctionnel (cycle des transferts, plafonds, réconciliation quotidienne) est déjà documenté dans le dépôt.
+
+<Figure
+  src="/projects/fintrack/06-mobile.jpg"
+  alt="Quatre téléphones : connexion, tableau de bord, réconciliations, agences."
+  width={2400}
+  height={1350}
+/>
